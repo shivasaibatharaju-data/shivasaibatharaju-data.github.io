@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=8">
-  <script src="assets/portfolio.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/portfolio.css?v=9">
+  <script src="assets/portfolio.js?v=6" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -51,19 +51,25 @@
         </div>
         <div class="hero-visual">
           <div class="avatar-stage">
-            <img class="avatar" src="assets/shiva-avatar.webp" width="768" height="768" alt="Stylized 3D avatar of a smiling engineer at a laptop" fetchpriority="high">
+            <div class="avatar-rig">
+              <img class="avatar" src="assets/shiva-avatar.webp" width="768" height="768" alt="Stylized 3D avatar of a smiling engineer at a laptop" fetchpriority="high">
+              <canvas class="avatar-mouth" width="112" height="68" aria-hidden="true"></canvas>
+            </div>
           </div>
           <section class="avatar-tour" aria-labelledby="tour-title">
             <div class="tour-top">
               <h2 id="tour-title">Shiva’s portfolio tour</h2>
-              <span class="tour-count" aria-hidden="true" hidden>1 / 5</span>
+              <div class="tour-tools-inline">
+                <span class="tour-count" aria-hidden="true" hidden>1 / 5</span>
+                <button class="voice-toggle" type="button" aria-label="Avatar voice" aria-pressed="false" hidden>Voice off</button>
+              </div>
             </div>
             <div class="tour-controls" role="group" aria-label="Portfolio tour controls" hidden>
               <button type="button" data-tour="previous">Previous</button>
               <button type="button" data-tour="toggle">Play tour</button>
               <button type="button" data-tour="next">Next</button>
             </div>
-            <div class="tour-panel">
+            <div class="tour-panel" data-narration="health-vault">
               <div class="tour-visual tour-image"><img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard with summaries, records, and a timeline"></div>
               <div class="tour-copy">
                 <h3>AI Health Vault</h3>
@@ -71,7 +77,7 @@
                 <a href="#health-vault">View AI Health Vault</a>
               </div>
             </div>
-            <div class="tour-panel" hidden>
+            <div class="tour-panel" data-narration="mindspace" hidden>
               <div class="tour-visual"><span class="tour-flow">Firebase</span><span class="tour-flow">ClickHouse</span><span class="tour-flow">Monitoring</span></div>
               <div class="tour-copy">
                 <h3>MindSpace</h3>
@@ -79,7 +85,7 @@
                 <a href="#mindspace">View MindSpace</a>
               </div>
             </div>
-            <div class="tour-panel" hidden>
+            <div class="tour-panel" data-narration="production" hidden>
               <div class="tour-visual"><span class="tour-value">78% <small>to</small> 98%</span><span class="tour-visual-label">On-time delivery</span></div>
               <div class="tour-copy">
                 <h3>Production pipelines</h3>
@@ -87,7 +93,7 @@
                 <a href="#express-scripts">View my experience</a>
               </div>
             </div>
-            <div class="tour-panel" hidden>
+            <div class="tour-panel" data-narration="skills" hidden>
               <div class="tour-visual tour-tools" role="img" aria-label="Google Cloud, Kubernetes, and Spark"><span aria-hidden="true">GC</span><span aria-hidden="true">K8</span><span aria-hidden="true">Sp</span></div>
               <div class="tour-copy">
                 <h3>Tools and milestones</h3>
@@ -95,7 +101,7 @@
                 <a href="#tools">Explore the skills grid</a><br><a href="#moments">View career milestones</a>
               </div>
             </div>
-            <div class="tour-panel" hidden>
+            <div class="tour-panel" data-narration="about" hidden>
               <div class="tour-visual"><svg class="icon tour-mail" aria-hidden="true"><use href="assets/lucide.svg#mail"></use></svg></div>
               <div class="tour-copy">
                 <h3>Get to know me</h3>
@@ -104,6 +110,7 @@
               </div>
             </div>
             <span class="sr-only" role="status" id="tour-status"></span>
+            <audio id="tour-audio" preload="none"></audio>
           </section>
         </div>
       </div>

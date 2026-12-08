@@ -62,12 +62,19 @@ nav .nav-contact { padding-inline: .82rem; min-height: 38px; border: 1px solid #
 .avatar-stage::before, .avatar-stage::after { content: ""; grid-area: portrait; aspect-ratio: 1; border-radius: 50%; }
 .avatar-stage::before { width: 83%; background: radial-gradient(circle at 60% 30%, #7362c3, #3d3671 62%, #2c2950); clip-path: circle(); }
 .avatar-stage::after { z-index: -1; width: 92%; border: 1px solid #8075b7; }
-.avatar { grid-area: portrait; z-index: 1; display: block; width: 100%; height: auto; margin-block: -5%; filter: drop-shadow(0 18px 17px #090921a8); }
+.avatar-rig { grid-area: portrait; z-index: 1; position: relative; width: 100%; margin-block: -5%; filter: drop-shadow(0 18px 17px #090921a8); }
+.avatar { display: block; width: 100%; height: auto; }
+/* The overlay matches a 112 × 68 patch starting at (340, 207) in the 768px portrait. */
+.avatar-mouth { position: absolute; left: 44.270833%; top: 26.953125%; width: 14.583333%; height: 8.854167%; pointer-events: none; }
 .avatar-tour { position: relative; z-index: 2; margin-top: -5px; padding: clamp(13px, 2.2vw, 23px); border: 1px solid #7c70a7; border-radius: 13px; background: #20213c; box-shadow: 0 12px 36px #09091b4d; }
 .avatar-tour::before { content: ""; position: absolute; top: -6px; left: calc(50% - 6px); width: 11px; height: 11px; background: #20213c; border-left: 1px solid #7c70a7; border-top: 1px solid #7c70a7; transform: rotate(45deg); }
 .tour-top, .tour-controls { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
 .tour-top h2 { font: 650 .87rem/1.1 var(--body); letter-spacing: 0; color: var(--lilac); }
 .tour-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tour-tools-inline { display: flex; align-items: center; gap: 8px; flex: none; }
+.voice-toggle { min-height: 33px; padding: 4px 8px; border: 1px solid #8375aa; border-radius: 5px; background: transparent; color: var(--text); cursor: pointer; font: 650 .8rem var(--body); }
+.voice-toggle:hover { background: #373257; }
+.voice-toggle[aria-pressed="true"] { background: var(--peach); border-color: var(--peach); color: #221729; }
 .tour-panel { display: grid; grid-template-columns: minmax(85px, .39fr) minmax(0, 1fr); align-items: center; gap: clamp(9px, 2vw, 18px); min-height: 132px; padding-block: 9px; }
 .tour-copy h3 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); }
 .tour-copy p { color: var(--muted); margin-top: 5px; font-size: .9rem; line-height: 1.45; }

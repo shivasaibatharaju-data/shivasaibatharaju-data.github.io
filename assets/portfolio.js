@@ -35,7 +35,82 @@ window.addEventListener("pageshow", scheduleNavigation);
 document.fonts.ready.then(scheduleNavigation);
 scheduleNavigation();
 
-// Advance through the captions only while the tour is visible.
+// The active mouth pose follows the audio clock, so seeking and pausing stay in sync.
+const portrait = document.querySelector(".avatar");
+const mouthLayer = document.querySelector(".avatar-mouth");
+const mouthContext = mouthLayer.getContext("2d");
+const mouthPatch = { left: 340, top: 207, width: 112, height: 68 };
+
+// Opening in portrait pixels and relative width for each SAPI mouth cue.
+const mouthPoses = [
+  [0, 1], [12, 1], [16, .92], [13, .76], [10, .96], [7, .76],
+  [6, 1.05], [10, .53], [12, .66], [13, .83], [10, .72], [11, 1],
+  [9, .9], [6, .7], [8, .88], [4, .98], [7, .63], [6, .92],
+  [3, .96], [5, .9], [7, .88], [0, .96]
+];
+
+let mouthFrame = 0;
+let jawOpening = 0;
+let mouthWidth = 1;
+
+function resetMouth() {
+  cancelAnimationFrame(mouthFrame);
+  mouthFrame = 0;
+  jawOpening = 0;
+  mouthWidth = 1;
+  mouthContext?.clearRect(0, 0, mouthPatch.width, mouthPatch.height);
+}
+
+function drawMouth() {
+  const ctx = mouthContext;
+  const { left, top, width, height } = mouthPatch;
+  ctx.clearRect(0, 0, width, height);
+  if (jawOpening < .5) return;
+
+  ctx.drawImage(portrait, left, top, width, height, 0, 0, width, height);
+  const center = 52;
+  const radius = 33 * mouthWidth;
+  const first = Math.ceil(center - radius);
+  const last = Math.floor(center + radius);
+  const outline = [];
+
+  // Stretch the original lower lip and cheek shading. Keep the edges fixed.
+  for (let x = first; x <= last; x++) {
+    const distance = (x - center) / radius;
+    const curve = Math.max(0, 1 - distance * distance);
+    const upper = 22.2 - (x - center) * .19 + 1.3 * curve;
+    const gap = jawOpening * curve * curve;
+    const lower = upper + gap;
+    ctx.drawImage(portrait, left + x, top + upper, 1, height - upper,
+      x, lower, 1, height - lower);
+    outline.push([x, upper, lower]);
+  }
+
+  ctx.beginPath();
+  for (const [x, upper] of outline) ctx.lineTo(x, upper);
+  for (let i = outline.length - 1; i >= 0; i--) ctx.lineTo(outline[i][0], outline[i][2]);
+  ctx.closePath();
+  const interior = ctx.createLinearGradient(0, 18, 0, 43);
+  interior.addColorStop(0, "#2c1419");
+  interior.addColorStop(1, "#7a3e47");
+  ctx.fillStyle = interior;
+  ctx.fill();
+
+  if (jawOpening > 5 && mouthWidth > .76) {
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = "#e2bdab";
+    ctx.lineCap = "round";
+    ctx.lineWidth = Math.min(3.6, jawOpening * .27);
+    ctx.beginPath();
+    ctx.moveTo(center - radius * .65, 27);
+    ctx.quadraticCurveTo(center, 26, center + radius * .68, 20);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+// Audio is opt-in. With voice on, the end of each clip advances the tour.
 const tour = document.querySelector(".avatar-tour");
 const tourPanels = [...tour.querySelectorAll(".tour-panel")];
 const tourControls = tour.querySelector(".tour-controls");
@@ -43,57 +118,146 @@ const tourCount = tour.querySelector(".tour-count");
 const previousTour = tour.querySelector('[data-tour="previous"]');
 const nextTour = tour.querySelector('[data-tour="next"]');
 const toggleTour = tour.querySelector('[data-tour="toggle"]');
+const voiceToggle = tour.querySelector(".voice-toggle");
+const narration = tour.querySelector("#tour-audio");
 const tourStatus = document.querySelector("#tour-status");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const narrationPath = "assets/narration/";
+let cueSheet = {};
 let tourIndex = 0;
 let tourVisible = false;
 let tourPlaying = !reducedMotion.matches;
+let tourFinished = false;
+let voiceEnabled = false;
+let loadedChapter;
 let tourTimer;
+
+fetch(narrationPath + "cues.json?v=1")
+  .then(response => response.ok ? response.json() : {})
+  .then(cues => { cueSheet = cues; })
+  .catch(() => { /* Narration and captions remain available on a cue request failure. */ });
+
+function animateMouth() {
+  if (narration.paused || narration.ended) {
+    resetMouth();
+    return;
+  }
+  if (mouthContext && portrait.naturalWidth) {
+    const cues = cueSheet[loadedChapter] ?? [];
+    const time = narration.currentTime * 1000 + 18;
+    const cue = cues.findLast(([at]) => at <= time);
+    const [opening, width] = mouthPoses[cue?.[1] ?? 0];
+    jawOpening += (opening - jawOpening) * .48;
+    mouthWidth += (width - mouthWidth) * .48;
+    drawMouth();
+  }
+  mouthFrame = requestAnimationFrame(animateMouth);
+}
+
+function setVoice(enabled) {
+  voiceEnabled = enabled;
+  voiceToggle.setAttribute("aria-pressed", String(enabled));
+  voiceToggle.textContent = enabled ? "Voice on" : "Voice off";
+}
+
+function startNarration() {
+  const chapter = tourPanels[tourIndex].dataset.narration;
+  if (loadedChapter !== chapter) {
+    loadedChapter = chapter;
+    narration.src = narrationPath + chapter + ".mp3?v=1";
+  }
+  if (!narration.paused) return;
+  if (narration.ended) narration.currentTime = 0;
+  narration.play().catch(error => {
+    if (error.name === "AbortError" || !voiceEnabled) return;
+    setVoice(false);
+    tourStatus.textContent = "Voice is unavailable. You can continue with the captions.";
+    syncTourControls();
+  });
+}
 
 function scheduleTour() {
   clearTimeout(tourTimer);
-  if (!tourPlaying || !tourVisible || document.hidden) return;
-  tourTimer = setTimeout(() => {
-    showTourPanel(tourIndex + 1);
-  }, 10500);
+  if (!tourPlaying || !tourVisible || document.hidden) {
+    narration.pause();
+    return;
+  }
+  if (voiceEnabled) {
+    startNarration();
+  } else {
+    narration.pause();
+    tourTimer = setTimeout(() => showTourPanel(tourIndex + 1), 10500);
+  }
 }
 
 function syncTourControls() {
-  const atEnd = tourIndex === tourPanels.length - 1;
   tourCount.textContent = `${tourIndex + 1} / ${tourPanels.length}`;
   previousTour.disabled = tourIndex === 0;
-  nextTour.disabled = atEnd;
-  toggleTour.textContent = tourPlaying ? "Pause tour" : atEnd ? "Replay tour" : "Play tour";
+  nextTour.disabled = tourIndex === tourPanels.length - 1;
+  toggleTour.textContent = tourPlaying ? "Pause tour" : tourFinished ? "Replay tour" : "Play tour";
   scheduleTour();
 }
 
 function showTourPanel(index, announce = false) {
+  narration.pause();
   tourPanels[tourIndex].hidden = true;
   tourIndex = index;
   tourPanels[index].hidden = false;
-  if (index === tourPanels.length - 1) tourPlaying = false;
+  tourFinished = !voiceEnabled && index === tourPanels.length - 1;
+  if (tourFinished) tourPlaying = false;
   if (announce) {
     tourStatus.textContent = `Stop ${index + 1} of ${tourPanels.length}. ${tourPanels[index].querySelector("h3").textContent}.`;
   }
   syncTourControls();
 }
 
-previousTour.addEventListener("click", () => {
-  tourPlaying = false;
-  showTourPanel(tourIndex - 1, true);
-});
-nextTour.addEventListener("click", () => {
-  tourPlaying = false;
-  showTourPanel(tourIndex + 1, true);
-});
+function stepTour(offset) {
+  tourPlaying = voiceEnabled;
+  showTourPanel(tourIndex + offset, true);
+}
+
+previousTour.addEventListener("click", () => stepTour(-1));
+nextTour.addEventListener("click", () => stepTour(1));
 toggleTour.addEventListener("click", () => {
   tourPlaying = !tourPlaying;
-  if (tourPlaying && tourIndex === tourPanels.length - 1) {
-    showTourPanel(0, true);
+  if (tourPlaying && tourFinished) showTourPanel(0, true);
+  else syncTourControls();
+});
+voiceToggle.addEventListener("click", () => {
+  setVoice(!voiceEnabled);
+  if (voiceEnabled) {
+    tourPlaying = true;
+    tourFinished = false;
+    if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
   } else {
+    narration.pause();
+    resetMouth();
+    if (tourIndex === tourPanels.length - 1) {
+      tourPlaying = false;
+      tourFinished = true;
+    }
+  }
+  syncTourControls();
+});
+
+narration.addEventListener("playing", () => {
+  resetMouth();
+  mouthFrame = requestAnimationFrame(animateMouth);
+});
+narration.addEventListener("pause", resetMouth);
+narration.addEventListener("waiting", resetMouth);
+narration.addEventListener("ended", () => {
+  resetMouth();
+  if (!voiceEnabled || !tourPlaying) return;
+  if (tourIndex + 1 < tourPanels.length) {
+    showTourPanel(tourIndex + 1);
+  } else {
+    tourPlaying = false;
+    tourFinished = true;
     syncTourControls();
   }
 });
+
 tour.addEventListener("focusin", event => {
   if (event.target.closest(".tour-panel")) {
     tourPlaying = false;
@@ -114,6 +278,7 @@ const tourObserver = new IntersectionObserver(([entry]) => {
 tourObserver.observe(tour);
 tourCount.hidden = false;
 tourControls.hidden = false;
+voiceToggle.hidden = false;
 syncTourControls();
 
 // Keep links on the hidden face out of the keyboard and accessibility trees.
