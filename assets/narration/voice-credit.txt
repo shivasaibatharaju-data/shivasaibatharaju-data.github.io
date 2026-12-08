@@ -1,0 +1,4 @@
+The portfolio narration was synthesized with Piper and the English LibriTTS-R (medium) voice model.
+Voice model and training notes: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium
+LibriTTS-R dataset: https://www.openslr.org/141/
+The source dataset is licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

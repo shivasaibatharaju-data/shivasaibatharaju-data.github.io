@@ -40,6 +40,7 @@ const portrait = document.querySelector(".avatar");
 const mouthLayer = document.querySelector(".avatar-mouth");
 const mouthContext = mouthLayer.getContext("2d");
 const mouthPatch = { left: 340, top: 207, width: 112, height: 68 };
+const avatar = new AvatarMotion(portrait.closest(".avatar-rig"), portrait, mouthLayer);
 
 // Opening in portrait pixels and relative width for each SAPI mouth cue.
 const mouthPoses = [
@@ -49,13 +50,10 @@ const mouthPoses = [
   [3, .96], [5, .9], [7, .88], [0, .96]
 ];
 
-let mouthFrame = 0;
 let jawOpening = 0;
 let mouthWidth = 1;
 
 function resetMouth() {
-  cancelAnimationFrame(mouthFrame);
-  mouthFrame = 0;
   jawOpening = 0;
   mouthWidth = 1;
   mouthContext?.clearRect(0, 0, mouthPatch.width, mouthPatch.height);
@@ -119,7 +117,9 @@ const previousTour = tour.querySelector('[data-tour="previous"]');
 const nextTour = tour.querySelector('[data-tour="next"]');
 const toggleTour = tour.querySelector('[data-tour="toggle"]');
 const voiceToggle = tour.querySelector(".voice-toggle");
+const startVoiced = document.querySelector(".start-narration");
 const narration = tour.querySelector("#tour-audio");
+const tourError = tour.querySelector(".tour-error");
 const tourStatus = document.querySelector("#tour-status");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const narrationPath = "assets/narration/";
@@ -131,17 +131,17 @@ let tourFinished = false;
 let voiceEnabled = false;
 let loadedChapter;
 let tourTimer;
+let avatarVisible = false;
+let speaking = false;
+let avatarFrame = 0;
+let lastPaint = 0;
 
-fetch(narrationPath + "cues.json?v=1")
+fetch(narrationPath + "cues.json?v=2")
   .then(response => response.ok ? response.json() : {})
   .then(cues => { cueSheet = cues; })
   .catch(() => { /* Narration and captions remain available on a cue request failure. */ });
 
-function animateMouth() {
-  if (narration.paused || narration.ended) {
-    resetMouth();
-    return;
-  }
+function updateMouth() {
   if (mouthContext && portrait.naturalWidth) {
     const cues = cueSheet[loadedChapter] ?? [];
     const time = narration.currentTime * 1000 + 18;
@@ -151,27 +151,56 @@ function animateMouth() {
     mouthWidth += (width - mouthWidth) * .48;
     drawMouth();
   }
-  mouthFrame = requestAnimationFrame(animateMouth);
+}
+
+function scheduleAvatar() {
+  const visible = avatarVisible && !document.hidden;
+  const move = visible && !reducedMotion.matches;
+  if (!move) avatar.stop();
+  if (!visible || (!move && !speaking)) {
+    cancelAnimationFrame(avatarFrame);
+    avatarFrame = 0;
+    return;
+  }
+  if (avatarFrame) return;
+  avatarFrame = requestAnimationFrame(now => {
+    avatarFrame = 0;
+    if (now - lastPaint >= 29) {
+      lastPaint = now;
+      if (speaking) updateMouth();
+      if (move) avatar.render(now, speaking ? narration.currentTime : null);
+    }
+    scheduleAvatar();
+  });
+}
+
+function stopSpeechAnimation() {
+  speaking = false;
+  resetMouth();
+  scheduleAvatar();
 }
 
 function setVoice(enabled) {
   voiceEnabled = enabled;
   voiceToggle.setAttribute("aria-pressed", String(enabled));
-  voiceToggle.textContent = enabled ? "Voice on" : "Voice off";
+  voiceToggle.textContent = enabled ? "Voice on" : "Turn voice on";
 }
 
 function startNarration() {
   const chapter = tourPanels[tourIndex].dataset.narration;
   if (loadedChapter !== chapter) {
     loadedChapter = chapter;
-    narration.src = narrationPath + chapter + ".mp3?v=1";
+    narration.src = narrationPath + chapter + ".mp3?v=2";
   }
   if (!narration.paused) return;
   if (narration.ended) narration.currentTime = 0;
-  narration.play().catch(error => {
-    if (error.name === "AbortError" || !voiceEnabled) return;
+  narration.play().then(() => {
+    tourError.hidden = true;
+  }).catch(error => {
+    if (error.name === "AbortError" || !voiceEnabled || loadedChapter !== chapter) return;
     setVoice(false);
-    tourStatus.textContent = "Voice is unavailable. You can continue with the captions.";
+    tourError.textContent = "Sound couldn’t start. Select Turn voice on to try again.";
+    tourError.hidden = false;
     syncTourControls();
   });
 }
@@ -223,15 +252,28 @@ toggleTour.addEventListener("click", () => {
   if (tourPlaying && tourFinished) showTourPanel(0, true);
   else syncTourControls();
 });
+startVoiced.addEventListener("click", () => {
+  // Call play during this click, including when the tour starts below the mobile fold.
+  const bounds = tour.getBoundingClientRect();
+  const visibleHeight = Math.min(window.innerHeight, bounds.bottom) - Math.max(0, bounds.top);
+  if (visibleHeight < bounds.height * .65) tour.scrollIntoView({ behavior: "instant", block: "center" });
+  tourVisible = true;
+  setVoice(true);
+  tourPlaying = true;
+  if (loadedChapter === tourPanels[0].dataset.narration) narration.currentTime = 0;
+  showTourPanel(0);
+  voiceToggle.focus({ preventScroll: true });
+});
 voiceToggle.addEventListener("click", () => {
   setVoice(!voiceEnabled);
   if (voiceEnabled) {
+    tourVisible = true;
     tourPlaying = true;
     tourFinished = false;
     if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
   } else {
     narration.pause();
-    resetMouth();
+    stopSpeechAnimation();
     if (tourIndex === tourPanels.length - 1) {
       tourPlaying = false;
       tourFinished = true;
@@ -242,12 +284,13 @@ voiceToggle.addEventListener("click", () => {
 
 narration.addEventListener("playing", () => {
   resetMouth();
-  mouthFrame = requestAnimationFrame(animateMouth);
+  speaking = true;
+  scheduleAvatar();
 });
-narration.addEventListener("pause", resetMouth);
-narration.addEventListener("waiting", resetMouth);
+narration.addEventListener("pause", stopSpeechAnimation);
+narration.addEventListener("waiting", stopSpeechAnimation);
 narration.addEventListener("ended", () => {
-  resetMouth();
+  stopSpeechAnimation();
   if (!voiceEnabled || !tourPlaying) return;
   if (tourIndex + 1 < tourPanels.length) {
     showTourPanel(tourIndex + 1);
@@ -264,21 +307,31 @@ tour.addEventListener("focusin", event => {
     syncTourControls();
   }
 });
-document.addEventListener("visibilitychange", scheduleTour);
+document.addEventListener("visibilitychange", () => {
+  scheduleTour();
+  scheduleAvatar();
+});
 reducedMotion.addEventListener("change", event => {
   if (event.matches) {
     tourPlaying = false;
     syncTourControls();
   }
+  scheduleAvatar();
 });
 const tourObserver = new IntersectionObserver(([entry]) => {
   tourVisible = entry.intersectionRatio >= 0.35;
   scheduleTour();
 }, { threshold: 0.35 });
 tourObserver.observe(tour);
+const avatarObserver = new IntersectionObserver(([entry]) => {
+  avatarVisible = entry.isIntersecting;
+  scheduleAvatar();
+});
+avatarObserver.observe(portrait.closest(".avatar-stage"));
 tourCount.hidden = false;
 tourControls.hidden = false;
 voiceToggle.hidden = false;
+startVoiced.hidden = false;
 syncTourControls();
 
 // Keep links on the hidden face out of the keyboard and accessibility trees.

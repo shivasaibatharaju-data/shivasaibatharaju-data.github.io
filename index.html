@@ -15,8 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=9">
-  <script src="assets/portfolio.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/portfolio.css?v=10">
+  <script src="assets/avatar-motion.js?v=1" defer></script>
+  <script src="assets/portfolio.js?v=7" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -45,8 +46,8 @@
           <p class="intro-role">Data Engineer · Cloud &amp; DevOps</p>
           <p class="intro-text">I build cloud data pipelines and automate how they’re deployed, monitored, and recovered when something breaks.</p>
           <div class="actions">
-            <a class="button primary" href="#projects">See my projects</a>
-            <a class="button secondary" href="#experience">Explore experience</a>
+            <button class="button primary start-narration" type="button" hidden>Start narrated tour</button>
+            <a class="button secondary" href="#projects">See my projects</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -54,6 +55,7 @@
             <div class="avatar-rig">
               <img class="avatar" src="assets/shiva-avatar.webp" width="768" height="768" alt="Stylized 3D avatar of a smiling engineer at a laptop" fetchpriority="high">
               <canvas class="avatar-mouth" width="112" height="68" aria-hidden="true"></canvas>
+              <canvas class="avatar-motion" width="768" height="768" aria-hidden="true"></canvas>
             </div>
           </div>
           <section class="avatar-tour" aria-labelledby="tour-title">
@@ -61,7 +63,7 @@
               <h2 id="tour-title">Shiva’s portfolio tour</h2>
               <div class="tour-tools-inline">
                 <span class="tour-count" aria-hidden="true" hidden>1 / 5</span>
-                <button class="voice-toggle" type="button" aria-label="Avatar voice" aria-pressed="false" hidden>Voice off</button>
+                <button class="voice-toggle" type="button" aria-label="Avatar voice" aria-pressed="false" hidden>Turn voice on</button>
               </div>
             </div>
             <div class="tour-controls" role="group" aria-label="Portfolio tour controls" hidden>
@@ -110,6 +112,7 @@
               </div>
             </div>
             <span class="sr-only" role="status" id="tour-status"></span>
+            <p class="tour-error" role="alert" hidden></p>
             <audio id="tour-audio" preload="none"></audio>
           </section>
         </div>
