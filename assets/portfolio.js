@@ -35,6 +35,87 @@ window.addEventListener("pageshow", scheduleNavigation);
 document.fonts.ready.then(scheduleNavigation);
 scheduleNavigation();
 
+// Advance through the captions only while the tour is visible.
+const tour = document.querySelector(".avatar-tour");
+const tourPanels = [...tour.querySelectorAll(".tour-panel")];
+const tourControls = tour.querySelector(".tour-controls");
+const tourCount = tour.querySelector(".tour-count");
+const previousTour = tour.querySelector('[data-tour="previous"]');
+const nextTour = tour.querySelector('[data-tour="next"]');
+const toggleTour = tour.querySelector('[data-tour="toggle"]');
+const tourStatus = document.querySelector("#tour-status");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let tourIndex = 0;
+let tourVisible = false;
+let tourPlaying = !reducedMotion.matches;
+let tourTimer;
+
+function scheduleTour() {
+  clearTimeout(tourTimer);
+  if (!tourPlaying || !tourVisible || document.hidden) return;
+  tourTimer = setTimeout(() => {
+    showTourPanel(tourIndex + 1);
+  }, 10500);
+}
+
+function syncTourControls() {
+  const atEnd = tourIndex === tourPanels.length - 1;
+  tourCount.textContent = `${tourIndex + 1} / ${tourPanels.length}`;
+  previousTour.disabled = tourIndex === 0;
+  nextTour.disabled = atEnd;
+  toggleTour.textContent = tourPlaying ? "Pause tour" : atEnd ? "Replay tour" : "Play tour";
+  scheduleTour();
+}
+
+function showTourPanel(index, announce = false) {
+  tourPanels[tourIndex].hidden = true;
+  tourIndex = index;
+  tourPanels[index].hidden = false;
+  if (index === tourPanels.length - 1) tourPlaying = false;
+  if (announce) {
+    tourStatus.textContent = `Stop ${index + 1} of ${tourPanels.length}. ${tourPanels[index].querySelector("h3").textContent}.`;
+  }
+  syncTourControls();
+}
+
+previousTour.addEventListener("click", () => {
+  tourPlaying = false;
+  showTourPanel(tourIndex - 1, true);
+});
+nextTour.addEventListener("click", () => {
+  tourPlaying = false;
+  showTourPanel(tourIndex + 1, true);
+});
+toggleTour.addEventListener("click", () => {
+  tourPlaying = !tourPlaying;
+  if (tourPlaying && tourIndex === tourPanels.length - 1) {
+    showTourPanel(0, true);
+  } else {
+    syncTourControls();
+  }
+});
+tour.addEventListener("focusin", event => {
+  if (event.target.closest(".tour-panel")) {
+    tourPlaying = false;
+    syncTourControls();
+  }
+});
+document.addEventListener("visibilitychange", scheduleTour);
+reducedMotion.addEventListener("change", event => {
+  if (event.matches) {
+    tourPlaying = false;
+    syncTourControls();
+  }
+});
+const tourObserver = new IntersectionObserver(([entry]) => {
+  tourVisible = entry.intersectionRatio >= 0.35;
+  scheduleTour();
+}, { threshold: 0.35 });
+tourObserver.observe(tour);
+tourCount.hidden = false;
+tourControls.hidden = false;
+syncTourControls();
+
 // Keep links on the hidden face out of the keyboard and accessibility trees.
 const idCard = document.querySelector("#digital-id");
 const idFront = document.querySelector("#id-front");
