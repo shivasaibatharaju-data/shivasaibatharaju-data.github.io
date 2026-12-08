@@ -108,7 +108,8 @@ function drawMouth() {
   }
 }
 
-// Audio is opt-in. With voice on, the end of each clip advances the tour.
+// Try audible playback on the homepage. Each spoken chapter advances at the end of its clip.
+const hero = document.querySelector(".hero");
 const tour = document.querySelector(".avatar-tour");
 const tourPanels = [...tour.querySelectorAll(".tour-panel")];
 const tourControls = tour.querySelector(".tour-controls");
@@ -116,13 +117,16 @@ const tourCount = tour.querySelector(".tour-count");
 const previousTour = tour.querySelector('[data-tour="previous"]');
 const nextTour = tour.querySelector('[data-tour="next"]');
 const toggleTour = tour.querySelector('[data-tour="toggle"]');
-const voiceToggle = tour.querySelector(".voice-toggle");
-const startVoiced = document.querySelector(".start-narration");
+const voiceToggle = hero.querySelector(".voice-toggle");
 const narration = tour.querySelector("#tour-audio");
-const tourError = tour.querySelector(".tour-error");
+const tourError = hero.querySelector(".tour-error");
 const tourStatus = document.querySelector("#tour-status");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const narrationPath = "assets/narration/";
+const mutePreference = "portfolio-tour-muted";
+const opensAtHero = ["", "#top", "#home", "#main"].includes(location.hash) && window.scrollY < 64;
+let heroVisible = opensAtHero;
+let openingAutoplay = opensAtHero && !visitorMutedVoice();
 let cueSheet = {};
 let tourIndex = 0;
 let tourVisible = false;
@@ -140,6 +144,23 @@ fetch(narrationPath + "cues.json?v=2")
   .then(response => response.ok ? response.json() : {})
   .then(cues => { cueSheet = cues; })
   .catch(() => { /* Narration and captions remain available on a cue request failure. */ });
+
+function visitorMutedVoice() {
+  try {
+    return localStorage.getItem(mutePreference) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function saveMutePreference(muted) {
+  try {
+    if (muted) localStorage.setItem(mutePreference, "1");
+    else localStorage.removeItem(mutePreference);
+  } catch {
+    // The button still works for this visit when browser storage is blocked.
+  }
+}
 
 function updateMouth() {
   if (mouthContext && portrait.naturalWidth) {
@@ -183,7 +204,7 @@ function stopSpeechAnimation() {
 function setVoice(enabled) {
   voiceEnabled = enabled;
   voiceToggle.setAttribute("aria-pressed", String(enabled));
-  voiceToggle.textContent = enabled ? "Voice on" : "Turn voice on";
+  voiceToggle.textContent = enabled ? "Turn voice off" : "Turn voice on";
 }
 
 function startNarration() {
@@ -194,12 +215,22 @@ function startNarration() {
   }
   if (!narration.paused) return;
   if (narration.ended) narration.currentTime = 0;
+  const automatic = openingAutoplay;
+  openingAutoplay = false;
   narration.play().then(() => {
     tourError.hidden = true;
   }).catch(error => {
     if (error.name === "AbortError" || !voiceEnabled || loadedChapter !== chapter) return;
     setVoice(false);
-    tourError.textContent = "Sound couldn’t start. Select Turn voice on to try again.";
+    if (tourIndex === tourPanels.length - 1) {
+      tourPlaying = false;
+      tourFinished = true;
+    } else if (automatic && reducedMotion.matches) {
+      tourPlaying = false;
+    }
+    tourError.textContent = error.name === "NotAllowedError"
+      ? "Your browser requires a tap before playing sound."
+      : "Sound couldn’t start. Select Turn voice on to try again.";
     tourError.hidden = false;
     syncTourControls();
   });
@@ -207,7 +238,8 @@ function startNarration() {
 
 function scheduleTour() {
   clearTimeout(tourTimer);
-  if (!tourPlaying || !tourVisible || document.hidden) {
+  const visible = voiceEnabled ? heroVisible : tourVisible;
+  if (!tourPlaying || !visible || document.hidden) {
     narration.pause();
     return;
   }
@@ -252,22 +284,13 @@ toggleTour.addEventListener("click", () => {
   if (tourPlaying && tourFinished) showTourPanel(0, true);
   else syncTourControls();
 });
-startVoiced.addEventListener("click", () => {
-  // Call play during this click, including when the tour starts below the mobile fold.
-  const bounds = tour.getBoundingClientRect();
-  const visibleHeight = Math.min(window.innerHeight, bounds.bottom) - Math.max(0, bounds.top);
-  if (visibleHeight < bounds.height * .65) tour.scrollIntoView({ behavior: "instant", block: "center" });
-  tourVisible = true;
-  setVoice(true);
-  tourPlaying = true;
-  if (loadedChapter === tourPanels[0].dataset.narration) narration.currentTime = 0;
-  showTourPanel(0);
-  voiceToggle.focus({ preventScroll: true });
-});
 voiceToggle.addEventListener("click", () => {
+  openingAutoplay = false;
   setVoice(!voiceEnabled);
+  saveMutePreference(!voiceEnabled);
+  tourError.hidden = true;
   if (voiceEnabled) {
-    tourVisible = true;
+    heroVisible = true;
     tourPlaying = true;
     tourFinished = false;
     if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
@@ -323,6 +346,11 @@ const tourObserver = new IntersectionObserver(([entry]) => {
   scheduleTour();
 }, { threshold: 0.35 });
 tourObserver.observe(tour);
+const heroObserver = new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  scheduleTour();
+});
+heroObserver.observe(hero);
 const avatarObserver = new IntersectionObserver(([entry]) => {
   avatarVisible = entry.isIntersecting;
   scheduleAvatar();
@@ -331,7 +359,10 @@ avatarObserver.observe(portrait.closest(".avatar-stage"));
 tourCount.hidden = false;
 tourControls.hidden = false;
 voiceToggle.hidden = false;
-startVoiced.hidden = false;
+if (openingAutoplay) {
+  setVoice(true);
+  tourPlaying = true;
+}
 syncTourControls();
 
 // Keep links on the hidden face out of the keyboard and accessibility trees.

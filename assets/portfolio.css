@@ -74,10 +74,6 @@ nav .nav-contact { padding-inline: .82rem; min-height: 38px; border: 1px solid #
 .tour-top, .tour-controls { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
 .tour-top h2 { font: 650 .87rem/1.1 var(--body); letter-spacing: 0; color: var(--lilac); }
 .tour-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tour-tools-inline { display: flex; align-items: center; gap: 8px; flex: none; }
-.voice-toggle { min-height: 33px; padding: 4px 8px; border: 1px solid #8375aa; border-radius: 5px; background: transparent; color: var(--text); cursor: pointer; font: 650 .8rem var(--body); }
-.voice-toggle:hover { background: #373257; }
-.voice-toggle[aria-pressed="true"] { background: var(--peach); border-color: var(--peach); color: #221729; }
 .tour-error { color: var(--peach); font-size: .85rem; margin-top: 5px; }
 .tour-panel { display: grid; grid-template-columns: minmax(85px, .39fr) minmax(0, 1fr); align-items: center; gap: clamp(9px, 2vw, 18px); min-height: 132px; padding-block: 9px; }
 .tour-copy h3 { font-size: clamp(1.25rem, 2.6vw, 1.8rem); }
