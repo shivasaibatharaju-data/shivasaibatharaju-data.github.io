@@ -3,201 +3,298 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101122">
   <title>Shiva Sai Batharaju | Data Engineer</title>
-  <meta name="description" content="Shiva Sai Batharaju builds healthcare data pipelines at Express Scripts. Explore his production work and the code behind his personal project, AI Health Vault.">
-  <link rel="canonical" href="https://shivasaibatharaju-data.github.io/">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Interactive résumé for Shiva Sai Batharaju, a data engineer working on cloud pipelines, deployment automation, and production reliability.">
   <meta property="og:title" content="Shiva Sai Batharaju | Data Engineer">
-  <meta property="og:description" content="Healthcare data work, lessons from production pipelines, and projects with public code.">
+  <meta property="og:description" content="Cloud pipelines, deployment automation, and selected projects.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://shivasaibatharaju-data.github.io/">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232a20d2'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='%23f4ff54'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://shivasaibatharaju-data.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101122'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='700' font-size='38' text-anchor='middle' fill='%23ffd1ad'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=5">
-  <script src="assets/portfolio.js?v=2" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/portfolio.css?v=7">
+  <script src="assets/portfolio.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top">Shiva Sai Batharaju</a>
+      <a class="wordmark" href="#top"><span class="monogram" aria-hidden="true">SB</span> Shiva Sai Batharaju</a>
       <nav aria-label="Main navigation">
-        <a href="#experience">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#tools">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a class="resume" href="assets/ShivaSai_Batharaju_Resume.pdf" aria-label="Open résumé PDF">Résumé</a>
+        <a href="#moments">Moments</a>
+        <a class="nav-contact" href="#contact">Contact</a>
       </nav>
     </div>
     <span class="reading-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
-    <section class="wrap intro" id="home" aria-labelledby="hero-title">
+    <!-- The introduction stays readable without animation or JavaScript. -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap intro">
         <div class="intro-copy">
-          <p class="intro-role">Data Engineer at Express Scripts</p>
-          <h1 id="hero-title">Shiva Sai <span>Batharaju</span></h1>
-          <p class="intro-text">I build healthcare data pipelines. My work is getting data to analysts on time, spotting changes in the source, and making it easier to see what went wrong when a job fails.</p>
-          <ul class="links intro-links">
-            <li><a class="button primary-button" href="#experience">Explore my work</a></li>
-            <li><a class="button resume-button" href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a></li>
-          </ul>
-        </div>
-
-        <section class="showcase" aria-labelledby="showcase-title">
-          <h2 id="showcase-title">My work in numbers</h2>
-          <div class="result-switch" hidden>
-            <button id="tab-delivery" type="button" aria-controls="result-delivery">Delivery</button>
-            <button id="tab-scale" type="button" aria-controls="result-scale">Scale</button>
-            <button id="tab-migration" type="button" aria-controls="result-migration">Migration</button>
+          <p class="greeting">Hi, I’m</p>
+          <h1 id="hero-title">Shiva Sai <span>Batharaju.</span></h1>
+          <p class="intro-role">Data Engineer · Cloud &amp; DevOps</p>
+          <p class="intro-text">I build cloud data pipelines and automate how they’re deployed, monitored, and recovered when something breaks.</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">See my projects</a>
+            <a class="button secondary" href="#experience">Explore experience</a>
           </div>
-          <section class="result-panel" id="result-delivery">
-            <h3><span class="result-number">78% <small>to</small> 98%</span> On-time data delivery</h3>
-            <div class="comparison" role="img" aria-label="On-time delivery before, 78 percent. On-time delivery after, 98 percent.">
-              <div class="chart-row" aria-hidden="true"><span>Before</span><span class="track"><span class="bar baseline" style="--bar:78%"></span></span></div>
-              <div class="chart-row" aria-hidden="true"><span>After</span><span class="track"><span class="bar" style="--bar:98%"></span></span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="avatar-stage">
+            <img class="avatar" src="assets/shiva-avatar.webp" width="768" height="768" alt="Stylized 3D avatar of a smiling engineer at a laptop" fetchpriority="high">
+          </div>
+          <div class="hero-caption">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Data Engineer at Express Scripts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section about" id="about" aria-labelledby="about-title">
+      <div class="about-copy">
+        <h2 id="about-title">About me</h2>
+        <p class="lead">I started at Grasp Technologies, moving data between systems and checking that every record made it through. At Express Scripts, I apply that same care to the pipelines behind healthcare analytics.</p>
+        <p>That’s where my interest in DevOps comes in. A job should tell you why it failed, a model release should have a validation gate, and an analyst should be able to see what changed in the data.</p>
+      </div>
+      <div class="id-card" id="digital-id">
+        <!-- Both sides are readable if the visitor disables JavaScript. -->
+        <div class="id-faces">
+          <div class="id-face id-front" id="id-front">
+            <p class="id-label"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#contact-round"></use></svg> Digital ID</p>
+            <div class="id-name"><strong>Shiva Sai Batharaju</strong><span>Data Engineer · Cloud &amp; DevOps</span></div>
+            <p class="id-meta"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#briefcase-business"></use></svg> Express Scripts · The Cigna Group</p>
+          </div>
+          <div class="id-face id-back" id="id-back">
+            <p class="id-label"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#contact-round"></use></svg> Shiva Sai Batharaju</p>
+            <p class="id-meta"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#map-pin"></use></svg> Cleveland, Ohio</p>
+            <ul class="contact-links card-links">
+              <li><a href="mailto:shivasaibatharaju@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#mail"></use></svg> Email</a></li>
+              <li><a href="https://www.linkedin.com/in/shiva-saii"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#external-link"></use></svg> LinkedIn</a></li>
+              <li><a href="https://github.com/shivasaibatharaju-data"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#git-fork"></use></svg> GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+        <button class="id-toggle button secondary" type="button" aria-controls="id-back" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#rotate-cw"></use></svg> <span>Flip for contact details</span></button>
+      </div>
+    </section>
+
+    <section class="band" id="experience" aria-labelledby="experience-title">
+      <div class="wrap section">
+        <div class="section-head"><h2 id="experience-title">Experience</h2></div>
+        <div class="timeline" id="results">
+          <article id="express-scripts">
+            <div class="role-context">
+              <p><strong>Express Scripts</strong></p>
+              <p>Data Engineer · The Cigna Group</p>
+              <p><time datetime="2024-01">Jan 2024</time> – Present</p>
             </div>
-            <p>I added retries and failure alerts to Airflow jobs feeding BigQuery.</p>
-            <a class="result-link" href="#express-scripts">See my work at Express Scripts</a>
-          </section>
-          <section class="result-panel" id="result-scale">
-            <h3><span class="result-number">3× faster</span> Spark batch jobs</h3>
-            <p class="result-detail">500+ GB processed a day</p>
-            <p>I tuned partitioning and Spark SQL query plans for jobs that replaced Hive and Teradata queries.</p>
-            <a class="result-link" href="#express-scripts">See my work at Express Scripts</a>
-          </section>
-          <section class="result-panel" id="result-migration">
-            <h3><span class="result-number">200M+</span> Records migrated</h3>
-            <p class="result-detail">Sybase to Oracle</p>
-            <p>I mapped and transformed the data, then reconciled every record after the move.</p>
-            <a class="result-link" href="#grasp">See my work at Grasp Technologies</a>
-          </section>
-        </section>
-    </section>
-
-    <section class="approach" aria-labelledby="approach-title">
-      <div class="wrap approach-inner">
-        <h2 id="approach-title">How I work</h2>
-        <p>When a job fails, I want the next person on call to know what went wrong. When a value changes, I want an analyst to be able to see what it was before. That’s the thinking behind the alerts I add and the history I keep in the warehouse.</p>
-      </div>
-    </section>
-
-    <section class="wrap section experience" id="experience" aria-labelledby="experience-title">
-      <div class="section-intro">
-        <h2 id="experience-title">Work</h2>
-        <p>At Grasp Technologies, I worked on moving and reconciling data. At Express Scripts, I’ve brought that same attention to how healthcare data is modeled, tested, and delivered.</p>
-      </div>
-      <div class="work-list" id="results">
-        <article class="entry" id="express-scripts">
-          <div class="entry-context">
-            <p><strong>Express Scripts</strong></p>
-            <p>Data Engineer</p>
-            <p class="entry-date"><time datetime="2024-01">Jan 2024</time> – Present</p>
-          </div>
-          <div class="entry-body">
-            <h3>Getting healthcare data in on time</h3>
-            <p>I built Airflow jobs that load healthcare data into BigQuery. Adding retries and failure alerts helped bring on-time delivery from <strong>78% to 98%</strong> and cut manual ETL work by <strong>40%</strong>.</p>
-            <p>I also tuned partitioning and query plans for Spark jobs that process <strong>500+ GB a day</strong>. They ran <strong>3× faster</strong> than the Hive and Teradata queries they replaced.</p>
-            <details>
-              <summary>More on modeling and streaming</summary>
-              <p>In Snowflake, I turned raw files into fact and dimension tables. I used dbt incremental models for new and changed rows, snapshots to keep a history, and tests for uniqueness, nulls, and relationships. For a separate feedback pipeline, I used Apache Beam and Dataflow to stream web and social feedback into BigQuery for near-real-time dashboards.</p>
-            </details>
-          </div>
-        </article>
-        <article class="entry" id="grasp">
-          <div class="entry-context">
-            <p><strong>Grasp Technologies</strong></p>
-            <p>Data Engineer</p>
-            <p class="entry-date"><time datetime="2021-03">Mar 2021</time> – <time datetime="2022-11">Nov 2022</time></p>
-          </div>
-          <div class="entry-body">
-            <h3>Moving 200 million records</h3>
-            <p>I mapped and transformed <strong>200M+ records</strong> for a Sybase-to-Oracle migration and reconciled every record after the move. I also brought eight sources into a single data lake used by more than 100 analysts.</p>
-            <details>
-              <summary>More on the lakehouse work</summary>
-              <p>I used PySpark and Delta Lake to build the bronze, silver, and gold layers in Databricks. I used Delta Lake MERGE for incremental updates and Databricks Workflows to schedule the jobs. In a separate Spark and Scala job, I cut multi-terabyte text processing from eight hours to under three.</p>
-            </details>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <article class="entry" id="health-vault">
-        <div class="entry-context">
-          <p><strong>Personal project</strong></p>
-          <ul class="links entry-links">
-            <li><a href="https://github.com/shivasaibatharaju-data/ai-health-vault">Source code</a></li>
-            <li><a href="https://ai-health-vault.vercel.app/dashboard">Live demo</a></li>
-          </ul>
+            <ul class="impact">
+              <li>Built Cloud Composer and Airflow pipelines for BigQuery. Retries and failure alerts raised on-time delivery from <strong>78% to 98%</strong> and cut manual ETL work by <strong>40%</strong>.</li>
+              <li>Set up automated validation and releases with Cloud Build, MLflow, and GKE. Model releases went from <strong>two weeks to three days</strong>, and GKE and EKS autoscaling held <strong>99.9% availability</strong> through peak enrollment.</li>
+              <li>Tuned Spark partitions and query plans for jobs processing <strong>500+ GB a day</strong>. They ran <strong>3× faster</strong> than the Hive and Teradata queries they replaced.</li>
+            </ul>
+          </article>
+          <article id="grasp">
+            <div class="role-context">
+              <p><strong>Grasp Technologies</strong></p>
+              <p>Data Engineer</p>
+              <p><time datetime="2021-03">Mar 2021</time> – <time datetime="2022-11">Nov 2022</time></p>
+            </div>
+            <ul class="impact">
+              <li>Mapped and transformed <strong>200M+ records</strong> during a Sybase-to-Oracle migration and reconciled every record after the move.</li>
+              <li>Consolidated <strong>eight sources</strong> into one data lake used by <strong>100+ analysts</strong>.</li>
+              <li>Containerized FastAPI model services with Docker and served predictions at <strong>under 100 ms p95</strong> for <strong>5+ downstream applications</strong>.</li>
+            </ul>
+          </article>
         </div>
-        <div class="entry-body">
-          <h3>AI Health Vault</h3>
-          <p>I wanted to see if I could answer a simple question across a stack of medical PDFs without opening every file. I built AI Health Vault to put those records in one place, search them, and ask questions grounded in the documents.</p>
-          <figure class="project-shot">
+      </div>
+    </section>
+
+    <section class="wrap section" id="tools" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 id="skills-title">Skills</h2>
+        <p>Open a tile to see how I used the tool.</p>
+      </div>
+      <div class="skill-filters" role="group" aria-label="Filter skills by category" hidden>
+        <button type="button" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" data-filter="Cloud" aria-pressed="false">Cloud</button>
+        <button type="button" data-filter="DevOps" aria-pressed="false">DevOps</button>
+        <button type="button" data-filter="Containers" aria-pressed="false">Containers</button>
+        <button type="button" data-filter="Orchestration" aria-pressed="false">Orchestration</button>
+        <button type="button" data-filter="Monitoring" aria-pressed="false">Monitoring</button>
+        <button type="button" data-filter="Data" aria-pressed="false">Data</button>
+      </div>
+      <p class="sr-only" id="skill-count" role="status"></p>
+      <div class="periodic-table">
+          <details class="element" data-group="Cloud">
+            <summary><span class="element-group">Cloud</span><span class="element-symbol" aria-hidden="true">GC</span><strong>Google Cloud</strong></summary>
+            <p>BigQuery, Cloud Composer, Dataflow, Pub/Sub, Vertex AI and Cloud Build.</p>
+          </details>
+          <details class="element" data-group="Cloud">
+            <summary><span class="element-group">Cloud</span><span class="element-symbol" aria-hidden="true">Aw</span><strong>AWS</strong></summary>
+            <p>S3 ingestion and EKS autoscaling.</p>
+          </details>
+          <details class="element" data-group="Cloud">
+            <summary><span class="element-group">Cloud</span><span class="element-symbol" aria-hidden="true">Az</span><strong>Azure</strong></summary>
+            <p>Blob Storage and ADLS Gen2 for data ingestion.</p>
+          </details>
+          <details class="element" data-group="DevOps">
+            <summary><span class="element-group">DevOps</span><span class="element-symbol" aria-hidden="true">Cb</span><strong>Cloud Build</strong></summary>
+            <p>Automated validation and release pipelines for ML models.</p>
+          </details>
+          <details class="element" data-group="DevOps">
+            <summary><span class="element-group">DevOps</span><span class="element-symbol" aria-hidden="true">Gt</span><strong>Git / GitHub</strong></summary>
+            <p>Version control for application and pipeline code.</p>
+          </details>
+          <details class="element" data-group="DevOps">
+            <summary><span class="element-group">DevOps</span><span class="element-symbol" aria-hidden="true">Ml</span><strong>MLflow</strong></summary>
+            <p>Model tracking and promotion in the release workflow.</p>
+          </details>
+          <details class="element" data-group="Containers">
+            <summary><span class="element-group">Containers</span><span class="element-symbol" aria-hidden="true">Dk</span><strong>Docker</strong></summary>
+            <p>Containerized FastAPI model-serving applications.</p>
+          </details>
+          <details class="element" data-group="Containers">
+            <summary><span class="element-group">Containers</span><span class="element-symbol" aria-hidden="true">K8</span><strong>Kubernetes</strong></summary>
+            <p>Deployed and scaled services on GKE and EKS.</p>
+          </details>
+          <details class="element" data-group="Orchestration">
+            <summary><span class="element-group">Orchestration</span><span class="element-symbol" aria-hidden="true">Af</span><strong>Airflow</strong></summary>
+            <p>Scheduled BigQuery loads, retries and failure alerts through Cloud Composer.</p>
+          </details>
+          <details class="element" data-group="Orchestration">
+            <summary><span class="element-group">Orchestration</span><span class="element-symbol" aria-hidden="true">Dw</span><strong>Databricks Workflows</strong></summary>
+            <p>Scheduled incremental jobs in a Delta Lake lakehouse.</p>
+          </details>
+          <details class="element" data-group="Monitoring">
+            <summary><span class="element-group">Monitoring</span><span class="element-symbol" aria-hidden="true">Gf</span><strong>Grafana</strong></summary>
+            <p>Dashboarded event pipeline health for MindSpace.</p>
+          </details>
+          <details class="element" data-group="Monitoring">
+            <summary><span class="element-group">Monitoring</span><span class="element-symbol" aria-hidden="true">Pm</span><strong>Prometheus</strong></summary>
+            <p>Monitored MindSpace and supported anomaly alerts.</p>
+          </details>
+          <details class="element" data-group="Data">
+            <summary><span class="element-group">Data</span><span class="element-symbol" aria-hidden="true">Py</span><strong>Python</strong></summary>
+            <p>ETL jobs, ingestion and FastAPI services.</p>
+          </details>
+          <details class="element" data-group="Data">
+            <summary><span class="element-group">Data</span><span class="element-symbol" aria-hidden="true">Sq</span><strong>SQL</strong></summary>
+            <p>Warehouse models, source-to-target mapping and reconciliation.</p>
+          </details>
+          <details class="element" data-group="Data">
+            <summary><span class="element-group">Data</span><span class="element-symbol" aria-hidden="true">Sp</span><strong>Spark</strong></summary>
+            <p>Tuned partitions and query plans for jobs processing 500+ GB a day.</p>
+          </details>
+          <details class="element" data-group="Data">
+            <summary><span class="element-group">Data</span><span class="element-symbol" aria-hidden="true">Sf</span><strong>Snowflake</strong></summary>
+            <p>Modeled warehouse facts and dimensions and tuned clustering and warehouse size.</p>
+          </details>
+          <details class="element" data-group="Data">
+            <summary><span class="element-group">Data</span><span class="element-symbol" aria-hidden="true">Db</span><strong>dbt</strong></summary>
+            <p>Incremental models, history snapshots, tests and lineage.</p>
+          </details>
+          <details class="element" data-group="Data">
+            <summary><span class="element-group">Data</span><span class="element-symbol" aria-hidden="true">Bq</span><strong>BigQuery</strong></summary>
+            <p>Warehouse destination for scheduled loads and streaming pipelines.</p>
+          </details>
+      </div>
+    </section>
+
+    <section class="band" id="projects" aria-labelledby="projects-title">
+      <div class="wrap section">
+        <div class="section-head"><h2 id="projects-title">Projects</h2></div>
+        <article class="featured-project" id="health-vault">
+          <div class="feature-copy">
+            <p class="eyebrow">Personal project · Public code</p>
+            <h3>AI Health Vault</h3>
+            <p>I built an app that lets someone ask a question across a stack of medical PDFs. FastAPI validates uploads, PyMuPDF extracts text, and the app retrieves passages to ground the answer.</p>
+            <dl class="change">
+              <div><dt>Before</dt><dd>Medical records scattered across separate PDFs.</dd></div>
+              <div><dt>After</dt><dd>A searchable library with summaries and answers grounded in the documents.</dd></div>
+            </dl>
+            <ul class="links">
+              <li><a href="https://github.com/shivasaibatharaju-data/ai-health-vault">Source code</a></li>
+              <li><a href="https://ai-health-vault.vercel.app/dashboard">Live demo</a></li>
+              <li><a href="https://github.com/shivasaibatharaju-data/ai-health-vault/blob/main/docs/architecture.md">Architecture</a></li>
+            </ul>
+          </div>
+          <figure class="feature-image">
             <a class="project-preview" id="open-preview" href="assets/ai-health-vault.png" aria-label="Enlarge the AI Health Vault dashboard screenshot">
-              <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard showing recent records, summaries, and a timeline" loading="lazy" decoding="async">
-              <span class="preview-label" aria-hidden="true">Enlarge screenshot</span>
+              <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard with summaries, recent records, and a health timeline" loading="lazy" decoding="async">
+              <span aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#maximize-2"></use></svg> Enlarge</span>
             </a>
-            <figcaption>The dashboard with sample records. Use synthetic documents if you try the demo.</figcaption>
+            <figcaption>Sample records. Use synthetic documents in the demo.</figcaption>
           </figure>
-          <p>The pipeline starts with FastAPI validating the upload and PyMuPDF pulling out the text. For questions, the app searches chunks of that text and passes the best matches to the model. I used SQLite for local setup, with configuration for PostgreSQL and S3.</p>
-          <p>It works with PDFs that already contain text. Scanned pages would need an OCR step.</p>
-          <ul class="links">
-            <li><a href="https://github.com/shivasaibatharaju-data/ai-health-vault/blob/main/docs/architecture.md">Architecture notes</a></li>
-            <li><a href="https://github.com/shivasaibatharaju-data/ai-health-vault#local-setup">Run it locally</a></li>
+        </article>
+        <div class="project-grid">
+          <article class="project-card">
+            <p class="eyebrow">Express Scripts · Production work</p>
+            <h3>Automating model releases</h3>
+            <p>I wired automated validation and model releases into Cloud Build, MLflow, and GKE.</p>
+            <dl class="change">
+              <div><dt>Before</dt><dd>Two weeks to release a model.</dd></div>
+              <div><dt>After</dt><dd>Three days, with automated validation gates.</dd></div>
+            </dl>
+            <a href="#express-scripts">See the role</a>
+          </article>
+          <article class="project-card">
+            <p class="eyebrow">Indiana Tech · Graduate project</p>
+            <h3>MindSpace Data Platform</h3>
+            <p>I led data engineering for a platform where students could take courses, track progress, and earn micro-certifications.</p>
+            <dl class="change">
+              <div><dt>Input</dt><dd>Course and progress events in Firebase.</dd></div>
+              <div><dt>Built</dt><dd>A ClickHouse pipeline monitored with Grafana, Prometheus, and anomaly alerts.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="moments" aria-labelledby="moments-title">
+      <div class="section-head"><h2 id="moments-title">Moments</h2></div>
+      <div class="moments-grid">
+        <article><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#graduation-cap"></use></svg><p class="eyebrow"><time datetime="2025-05">May 2025</time> · Indiana Tech</p><h3>M.S. in Information Systems</h3><p>Completed my master’s with a 3.6 GPA and led the data work on MindSpace.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#badge-check"></use></svg><p class="eyebrow">Microsoft certification earned</p><h3>Azure Data Engineer Associate</h3><p>DP-203</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#network"></use></svg><p class="eyebrow">Production milestone</p><h3>One million interactions a month</h3><p>Fine-tuned a BERT model on Vertex AI to score sentiment on 1M+ member interactions a month.</p></article>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div><h2 id="contact-title">Let’s talk.</h2><p>I’m open to data engineering roles with cloud and platform work.</p></div>
+        <div>
+          <a class="email" href="mailto:shivasaibatharaju@gmail.com">shivasaibatharaju@gmail.com</a>
+          <ul class="contact-links">
+            <li><a href="https://www.linkedin.com/in/shiva-saii"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#external-link"></use></svg> LinkedIn</a></li>
+            <li><a href="https://github.com/shivasaibatharaju-data"><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#git-fork"></use></svg> GitHub</a></li>
+            <li><a href="assets/ShivaSai_Batharaju_Resume.pdf" download><svg class="icon" aria-hidden="true"><use href="assets/lucide.svg#file-down"></use></svg> Résumé PDF</a></li>
           </ul>
         </div>
-      </article>
-
-      <article class="entry">
-        <div class="entry-context">
-          <p><strong>Indiana Tech</strong></p>
-          <p>Graduate project · 2025</p>
-        </div>
-        <div class="entry-body">
-          <h3>MindSpace Data Platform</h3>
-          <p>I led the data engineering work for a platform that let students take short courses, track their progress, and earn certificates. I piped events from Firebase to ClickHouse and used Grafana and Prometheus to monitor the pipeline and alert on anomalies.</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="wrap section background" id="tools" aria-labelledby="background-title">
-      <h2 id="background-title">Background</h2>
-      <dl>
-        <div><dt>Tools I work with</dt><dd>Python, SQL, Scala, Airflow, Spark, Snowflake, dbt, BigQuery, and Databricks</dd></div>
-        <div><dt>Education</dt><dd>M.S. in Information Systems, Indiana Tech, 2025</dd></div>
-        <div><dt>Certification earned</dt><dd>Microsoft Azure Data Engineer Associate (DP-203)</dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Get in touch</h2>
-      <div>
-        <p class="availability"><span aria-hidden="true"></span>Open to data engineering roles</p>
-        <p><a class="email" href="mailto:shivasaibatharaju@gmail.com">shivasaibatharaju@gmail.com</a></p>
-        <ul class="links">
-          <li><a href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a></li>
-          <li><a href="https://github.com/shivasaibatharaju-data">GitHub</a></li>
-          <li><a href="assets/ShivaSai_Batharaju_Resume.pdf">Résumé (PDF)</a></li>
-        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <span>Shiva Sai Batharaju</span>
-    <a href="#top">Back to top</a>
-  </footer>
+  <footer class="wrap footer"><span>Shiva Sai Batharaju</span><a href="#top">Back to top</a></footer>
+
   <dialog class="image-dialog" id="image-preview" aria-labelledby="preview-title" closedby="any">
     <div class="dialog-top">
       <h2 id="preview-title">AI Health Vault dashboard</h2>
-      <form method="dialog"><button class="button" autofocus>Close</button></form>
+      <form method="dialog"><button class="button secondary" autofocus>Close</button></form>
     </div>
-    <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard showing recent records, summaries, and a timeline" loading="lazy">
-    <a class="full-image" href="assets/ai-health-vault.png">Open full-size image</a>
+    <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard with summaries, recent records, and a health timeline" loading="lazy">
+    <a href="assets/ai-health-vault.png">Open full-size image</a>
   </dialog>
 </body>
 </html>
