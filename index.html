@@ -1,615 +1,211 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shiva Sai Batharaju, Data Engineer</title>
-<meta name="description" content="Data engineer with 4+ years building batch and real-time ETL/ELT pipelines on Snowflake, dbt, Databricks, Spark and Airflow across GCP, AWS and Azure, in healthcare at Express Scripts (Cigna Group).">
-<link rel="canonical" href="https://shivasaibatharaju-data.github.io/">
-<meta property="og:title" content="Shiva Sai Batharaju, Data Engineer">
-<meta property="og:description" content="ETL/ELT pipelines on Snowflake, dbt, Databricks, Spark and Airflow. On-time SLA from 78% to 98%, 500+ GB a day 3x faster.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://shivasaibatharaju-data.github.io/">
-<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1110" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121512'/%3E%3Cpath d='M14 22h14v20h22' stroke='%235fd39a' stroke-width='5' fill='none'/%3E%3Ccircle cx='14' cy='22' r='6' fill='%23ecefe9'/%3E%3Ccircle cx='50' cy='42' r='6' fill='%235fd39a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Shiva Sai Batharaju","jobTitle":"Data Engineer","url":"https://shivasaibatharaju-data.github.io/","worksFor":{"@type":"Organization","name":"Express Scripts (Cigna Group)"},"address":{"@type":"PostalAddress","addressLocality":"Cleveland","addressRegion":"OH"},"email":"mailto:shivasaibatharaju@gmail.com","sameAs":["https://github.com/shivasaibatharaju-data","https://www.linkedin.com/in/shiva-saii"]}
-</script>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<style>
-:root{
-  --bg:#f6f6f3; --ink:#121512; --muted:#535a54; --rule:#d8dad3; --rule-2:#b4b8af; --panel:#ecece7;
-  --accent:#0a6a44; --on-accent:#ffffff;
-  --sans:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;
-  --out:cubic-bezier(.16,1,.3,1);
-  --w:1120px; --pad:28px;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1110; --ink:#ecefe9; --muted:#a2a9a1; --rule:#272b28; --rule-2:#424842; --panel:#171a18;
-  --accent:#5fd39a; --on-accent:#06130c; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f1110; --ink:#ecefe9; --muted:#a2a9a1; --rule:#272b28; --rule-2:#424842; --panel:#171a18;
-  --accent:#5fd39a; --on-accent:#06130c; color-scheme:dark}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;scrollbar-color:var(--rule-2) transparent;scrollbar-width:thin}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;display:flex;flex-direction:column;
-  caret-color:var(--accent);font-variant-numeric:tabular-nums}
-::selection{background:var(--accent);color:var(--on-accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3{font-weight:500;text-wrap:balance}
-p{text-wrap:pretty}
-.wrap{width:100%;max-width:var(--w);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-
-.lk{display:inline-flex;align-items:center;gap:.4em;font-weight:500;border-bottom:1px solid var(--rule-2);padding-bottom:2px;transition:border-color .3s,color .3s}
-.lk:hover{border-color:var(--accent);color:var(--accent)}
-.lk .ic{transition:transform .45s var(--out)}
-.lk:hover .ic{transform:translate(2px,-2px)}
-.lk:hover .ic.dn{transform:translateY(2px)}
-
-.btn{display:inline-flex;align-items:center;gap:.55em;height:48px;padding:0 22px;border-radius:6px;font-weight:500;font-size:16px;
-  background:var(--ink);color:var(--bg);transition:transform .2s var(--out),background .3s,color .3s}
-.btn:hover{background:var(--accent);color:var(--on-accent)}
-.btn:active{transform:scale(.97)}
-.btn .ic{transition:transform .45s var(--out)}
-.btn:hover .ic{transform:translateX(3px)}
-
-/* header */
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
-.top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
-.name{font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-.tabs{position:relative;display:flex;gap:26px;font-size:15px;color:var(--muted);align-self:stretch}
-.tabs a{display:flex;align-items:center;transition:color .3s}
-.tabs a:hover,.tabs a[aria-current]{color:var(--ink)}
-.tabs .bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);pointer-events:none}
-.top-r{display:flex;align-items:center;gap:18px;font-size:15px}
-.mode{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;color:var(--muted);transition:color .3s,background .3s}
-.mode:hover{color:var(--ink);background:var(--panel)}
-.mode .ic{width:17px;height:17px}
-
-/* pages */
-main{flex:1;display:flex;flex-direction:column}
-.view{display:none;flex:1;flex-direction:column;outline:0;padding-top:72px}
-.view.on{display:flex}
-.lead{max-width:66ch;color:var(--muted);margin-top:16px}
-h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-.025em}
-.next{margin-top:auto;padding-top:80px}
-.next a{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding:22px 0 26px;color:var(--muted);transition:color .3s}
-.next a:hover{color:var(--ink)}
-.next b{font-weight:500;font-size:22px;letter-spacing:-.015em;color:var(--ink);display:inline-flex;align-items:center;gap:.5em}
-.next .ic{transition:transform .5s var(--out);color:var(--accent)}
-.next a:hover .ic{transform:translateY(4px)}
-.next small{font-size:14px}
-.pull{position:fixed;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:30;pointer-events:none}
-.pull.up{bottom:auto;top:0}
-
-/* home */
-.home{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:64px;align-items:start}
-h1{font-size:clamp(36px,4.7vw,60px);line-height:1.06;letter-spacing:-.032em}
-.home .lead{font-size:19px;line-height:1.55;margin-top:24px;max-width:34em}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:32px}
-.facts{margin-top:56px;border-top:1px solid var(--rule);font-size:15.5px}
-.facts div{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule)}
-.facts dt{color:var(--muted)}
-.note{min-height:3.3em;font-size:15.5px;color:var(--muted);max-width:30em}
-.note b{color:var(--ink);font-weight:500}
-.dag{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
-.dag .edge{fill:none;stroke:var(--rule-2);stroke-width:1.2}
-.dag .node{cursor:pointer;outline:0}
-.dag .node rect{fill:var(--bg);stroke:var(--rule-2);stroke-width:1.2;transition:stroke .3s,fill .3s}
-.dag .node text{fill:var(--ink);font:500 12.5px var(--sans)}
-.dag .node .sub{fill:var(--muted);font:400 10.5px var(--sans)}
-.dag .node:hover rect,.dag .node:focus-visible rect{stroke:var(--ink)}
-.dag .node.sel rect{stroke:var(--accent);stroke-width:1.8;fill:var(--panel)}
-.dag .dot{fill:var(--accent)}
-
-/* results */
-.res{width:100%;border-collapse:collapse;margin-top:44px;font-size:16px}
-.res th{text-align:left;font-weight:400;font-size:14px;color:var(--muted);padding:0 20px 10px 0;border-bottom:1px solid var(--rule-2)}
-.res td{padding:18px 20px 18px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
-.res td:first-child{font-weight:500;width:25%}
-.res .b{color:var(--muted);width:17%}
-.res .a{width:18%;white-space:nowrap;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--accent)}
-.res .h{color:var(--muted);font-size:15.5px}
-.res tbody tr{transition:background .3s}
-.res tbody tr:hover{background:var(--panel)}
-.sub-h{font-size:20px;letter-spacing:-.01em;margin-top:64px}
-.scale{margin-top:14px;columns:2;column-gap:56px;font-size:16px}
-.scale div{break-inside:avoid;display:grid;grid-template-columns:112px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
-.scale dt{font-weight:500}
-.scale dd{color:var(--muted)}
-
-/* tools */
-.stages{margin-top:44px;border-top:1px solid var(--rule-2)}
-.stages>div{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1.25fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.stages dt{font-size:20px;font-weight:500;letter-spacing:-.01em}
-.stages .t{font-weight:500}
-.stages .d{color:var(--muted);font-size:16px}
-
-/* experience */
-.job{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:36px 0;border-top:1px solid var(--rule-2)}
-.job:first-of-type{margin-top:44px}
-.job h3{font-size:21px;letter-spacing:-.015em;line-height:1.25}
-.job .meta{color:var(--muted);font-size:15.5px;margin-top:6px}
-.job ul{list-style:none;max-width:68ch}
-.job li{padding:0 0 14px 22px;position:relative;color:var(--muted)}
-.job li::before{content:"";position:absolute;left:0;top:.78em;width:10px;height:1px;background:var(--rule-2)}
-.job li b{color:var(--ink);font-weight:500}
-.edu{border-top:1px solid var(--rule-2);margin-top:16px}
-.edu div{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.edu dt{color:var(--muted);font-size:15.5px}
-.edu dd b{font-weight:500}
-
-/* projects */
-.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;margin-top:44px}
-.feat h3{font-size:28px;letter-spacing:-.02em}
-.feat p{color:var(--muted);margin-top:12px}
-.feat .made{font-size:15.5px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
-.feat .made b{color:var(--ink);font-weight:500}
-.feat .acts{margin-top:24px;font-size:16px}
-.shot{display:block;border:1px solid var(--rule-2);border-radius:6px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(0,0,0,.45)}
-.shot img{width:100%;height:auto;transition:transform .9s var(--out)}
-.shot:hover img{transform:scale(1.025)}
-.plist{margin-top:72px;border-top:1px solid var(--rule-2)}
-.plist>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.plist h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
-.plist .ctx{color:var(--muted);font-size:14.5px;margin-top:4px}
-.plist p{color:var(--muted);font-size:16px}
-.plist p b{color:var(--ink);font-weight:500}
-.plist .tl{font-size:14.5px;color:var(--muted)}
-
-/* contact */
-.mail{display:inline-block;font-size:clamp(22px,4.5vw,58px);font-weight:500;letter-spacing:-.03em;line-height:1.15;margin-top:40px;
-  background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 2px no-repeat;padding-bottom:6px;transition:color .3s,background-size .5s var(--out);overflow-wrap:anywhere}
-.mail:hover{color:var(--accent);background-size:100% 4px}
-.ways{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:40px;font-size:17px}
-.copy{display:block;color:var(--muted);font-size:15px;margin-top:14px;border-bottom:1px dashed var(--rule-2)}
-.copy:hover{color:var(--ink)}
-
-.foot{border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
-.foot .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:20px}
-
-@media (max-width:940px){
-  .home,.feat{grid-template-columns:1fr;gap:44px}
-  .tabs{order:3;width:100%;gap:0;justify-content:space-between;height:40px;font-size:14.5px}
-  .top-in{flex-wrap:wrap;height:auto;padding-top:12px;row-gap:4px}
-  .stages>div{grid-template-columns:130px 1fr;gap:6px 20px}
-  .stages .d{grid-column:2}
-  .job,.edu div{grid-template-columns:1fr;gap:14px}
-  .edu div{gap:2px}
-  .plist>div{grid-template-columns:1fr;gap:8px}
-  .scale{columns:1}
-}
-@media (max-width:640px){
-  :root{--pad:18px}
-  body{font-size:16.5px}
-  .view{padding-top:44px}
-  .tabs{font-size:13.5px}
-  .res thead{display:none}
-  .res tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--rule)}
-  .res td{border:0;padding:0;width:auto!important}
-  .res td:first-child,.res .h{grid-column:1/-1}
-  .res .b{align-self:end}
-  .res .b::before{content:"Was ";font-size:13px}
-  .res .a{font-size:22px}
-  .stages>div{grid-template-columns:1fr}
-  .stages .d{grid-column:1}
-  .facts div{grid-template-columns:104px 1fr}
-  .next{padding-top:56px}
-  .foot .hint{display:none}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-</style>
-<noscript><style>.view{display:flex}</style></noscript>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shiva Sai Batharaju | Data Engineer</title>
+  <meta name="description" content="Shiva Sai Batharaju is a data engineer in Cleveland, Ohio. Explore his work in healthcare data pipelines, orchestration, data modeling, and cloud analytics.">
+  <link rel="canonical" href="https://shivasaibatharaju-data.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shiva Sai Batharaju | Data Engineer">
+  <meta property="og:description" content="Production data pipelines, measurable results, and a public healthcare data project.">
+  <meta property="og:url" content="https://shivasaibatharaju-data.github.io/">
+  <meta name="theme-color" content="#f6f7f0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317211c'/%3E%3Cpath d='M16 21h15v22h17' stroke='%23cffb67' stroke-width='5' fill='none'/%3E%3Ccircle cx='16' cy='21' r='6' fill='%23cffb67'/%3E%3Ccircle cx='48' cy='43' r='6' fill='%23cffb67'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/portfolio.css">
 </head>
+
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-right" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></symbol>
-  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></symbol>
-  <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></symbol>
-  <symbol id="i-file" viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></symbol>
-  <symbol id="i-mode" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11a5.5 5.5 0 0 0 0-11z" fill="currentColor" stroke="none"/></symbol>
-</svg>
-
-<header class="top">
-  <div class="wrap top-in">
-    <a class="name" href="#home" data-go="home">Shiva Sai Batharaju</a>
-    <nav class="tabs" id="tabs" aria-label="Pages">
-      <a href="#home" data-go="home">Home</a>
-      <a href="#results" data-go="results">Results</a>
-      <a href="#tools" data-go="tools">Tools</a>
-      <a href="#experience" data-go="experience">Experience</a>
-      <a href="#projects" data-go="projects">Projects</a>
-      <a href="#contact" data-go="contact">Contact</a>
-      <span class="bar" id="bar"></span>
-    </nav>
-    <div class="top-r">
-      <a class="lk" href="assets/ShivaSai_Batharaju_Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="ic dn"><use href="#i-file"/></svg></a>
-      <button class="mode" id="mode" aria-label="Switch between light and dark"><svg class="ic"><use href="#i-mode"/></svg></button>
-    </div>
-  </div>
-</header>
-
-<main>
-<!-- HOME -->
-<div class="view on" id="v-home" tabindex="-1">
-  <div class="wrap home">
-    <div>
-      <h1 data-in>Data engineer building batch and streaming pipelines for healthcare.</h1>
-      <p class="lead" data-in>I'm Shiva. For four years I've built batch and real-time ETL/ELT pipelines with Python, SQL and Spark on Snowflake, dbt, Databricks and BigQuery, orchestrated with Airflow. At Express Scripts (Cigna Group) I model healthcare data into star schemas, test it before anyone reads it, and run jobs that process more than 500 GB a day.</p>
-      <div class="acts" data-in>
-        <a class="btn" href="mailto:shivasaibatharaju@gmail.com?subject=Data%20Engineer%20role">Email Shiva <svg class="ic"><use href="#i-right"/></svg></a>
-        <a class="lk" href="assets/ShivaSai_Batharaju_Resume.pdf" target="_blank" rel="noopener">Download résumé <svg class="ic dn"><use href="#i-file"/></svg></a>
-      </div>
-      <dl class="facts" data-in>
-        <div><dt>Currently</dt><dd>Data Engineer at Express Scripts (Cigna Group), since January 2024</dd></div>
-        <div><dt>Based in</dt><dd>Cleveland, Ohio</dd></div>
-        <div><dt>Education</dt><dd>M.S. Information Systems, Indiana Tech, 2025</dd></div>
-        <div><dt>Works in</dt><dd>Snowflake, dbt, Databricks, Spark, Airflow, BigQuery</dd></div>
-        <div><dt>Certified</dt><dd>Microsoft Azure Data Engineer Associate (DP-203)</dd></div>
-        <div><dt>Open to</dt><dd>Data engineering roles</dd></div>
-      </dl>
-    </div>
-
-    <div data-in>
-      <p class="note" id="note" aria-live="polite">A feedback pipeline I built at Express Scripts. Select a step to see my part in it.</p>
-      <svg class="dag" id="dag" viewBox="0 0 560 262" role="img" aria-label="Web and social feedback flows through Pub/Sub and Dataflow into BigQuery, then to dashboards and to a BERT model served on GKE">
-        <path id="e1" class="edge" d="M100 40 C125 40,120 90,146 90"/>
-        <path id="e2" class="edge" d="M100 140 C125 140,120 90,146 90"/>
-        <path id="e3" class="edge" d="M236 90 L276 90"/>
-        <path id="e4" class="edge" d="M396 90 L436 90"/>
-        <path id="e5" class="edge" d="M491 112 L491 194"/>
-        <path id="e6" class="edge" d="M452 112 C452 158,336 148,336 194"/>
-        <path id="e7" class="edge" d="M276 216 L236 216"/>
-        <g class="node" data-k="web" tabindex="0" role="button"><rect x="10" y="20" width="90" height="40" rx="4"/><text x="22" y="38">Web</text><text class="sub" x="22" y="52">feedback forms</text></g>
-        <g class="node" data-k="social" tabindex="0" role="button"><rect x="10" y="120" width="90" height="40" rx="4"/><text x="22" y="138">Social</text><text class="sub" x="22" y="152">mentions</text></g>
-        <g class="node" data-k="pubsub" tabindex="0" role="button"><rect x="146" y="68" width="90" height="44" rx="4"/><text x="158" y="88">Pub/Sub</text><text class="sub" x="158" y="102">ingest</text></g>
-        <g class="node" data-k="dataflow" tabindex="0" role="button"><rect x="276" y="68" width="120" height="44" rx="4"/><text x="288" y="88">Dataflow</text><text class="sub" x="288" y="102">Apache Beam</text></g>
-        <g class="node" data-k="bigquery" tabindex="0" role="button"><rect x="436" y="68" width="110" height="44" rx="4"/><text x="448" y="88">BigQuery</text><text class="sub" x="448" y="102">warehouse</text></g>
-        <g class="node" data-k="dash" tabindex="0" role="button"><rect x="436" y="194" width="110" height="44" rx="4"/><text x="448" y="214">Dashboards</text><text class="sub" x="448" y="228">near real time</text></g>
-        <g class="node" data-k="bert" tabindex="0" role="button"><rect x="276" y="194" width="120" height="44" rx="4"/><text x="288" y="214">BERT</text><text class="sub" x="288" y="228">Vertex AI, sentiment</text></g>
-        <g class="node" data-k="gke" tabindex="0" role="button"><rect x="126" y="194" width="110" height="44" rx="4"/><text x="138" y="214">GKE</text><text class="sub" x="138" y="228">model serving</text></g>
-        <g id="dots"></g>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<!-- RESULTS -->
-<div class="view" id="v-results" tabindex="-1">
-  <div class="wrap">
-    <h2>Results from production work</h2>
-    <p class="lead">Numbers from my two data engineering jobs. Each row is something I built.</p>
-    <table class="res">
-      <thead><tr><th>What changed</th><th>Before</th><th>After</th><th>How</th></tr></thead>
-      <tbody>
-        <tr><td>On-time SLA delivery</td><td class="b">78%</td><td class="a">98%</td><td class="h">Airflow pipelines on Cloud Composer, written in Python and Bash, loading BigQuery. Express Scripts.</td></tr>
-        <tr><td>Time to release an ML model</td><td class="b">2 weeks</td><td class="a">3 days</td><td class="h">CI/CD with MLflow, Cloud Build and GKE, with automated validation gates. Express Scripts.</td></tr>
-        <tr><td>Daily batch speed</td><td class="b">Hive and Teradata queries</td><td class="a">3× faster</td><td class="h">Scala and Spark jobs on YARN, tuned through partitioning and Spark SQL plans. Express Scripts.</td></tr>
-        <tr><td>Text processing run time</td><td class="b">8 hours</td><td class="a">Under 3</td><td class="h">Spark and Scala jobs on Hadoop and Hive over multi-terabyte datasets. Grasp Technologies.</td></tr>
-        <tr><td>Places analysts looked for data</td><td class="b">8 sources</td><td class="a">1 data lake</td><td class="h">Python ingestion from Salesforce, AWS S3 and Azure Blob Storage/ADLS Gen2, used by 100+ analysts. Grasp Technologies.</td></tr>
-      </tbody>
-    </table>
-
-    <h3 class="sub-h">Scale I work at</h3>
-    <dl class="scale">
-      <div><dt>500+ GB</dt><dd>of batch data processed a day on Spark</dd></div>
-      <div><dt>1M+</dt><dd>member interactions a month scored by a BERT classifier I fine-tuned on Vertex AI</dd></div>
-      <div><dt>500K+</dt><dd>healthcare feedback records a month sorted by TF-IDF pipelines at 94% accuracy</dd></div>
-      <div><dt>99.9%</dt><dd>model-serving availability through peak enrollment, on GKE and EKS autoscaling</dd></div>
-      <div><dt>40%</dt><dd>less manual ETL work after the Airflow pipelines went in</dd></div>
-      <div><dt>200M+</dt><dd>records migrated from Sybase to Oracle, all reconciled, none lost</dd></div>
-      <div><dt>500K+</dt><dd>support queries a month routed into BigQuery in real time for an NLP chatbot</dd></div>
-      <div><dt>Under 100 ms</dt><dd>p95 latency on FastAPI prediction services used by 5+ applications</dd></div>
-    </dl>
-  </div>
-</div>
-
-<!-- TOOLS -->
-<div class="view" id="v-tools" tabindex="-1">
-  <div class="wrap">
-    <h2>Tools I use, by pipeline stage</h2>
-    <p class="lead">Languages across all of it: Python, SQL, Scala and Bash. Clouds: GCP, AWS and Azure.</p>
-    <dl class="stages">
-      <div><dt>Ingest</dt><dd class="t">Pub/Sub, Dataflow, Apache Beam, AWS S3, Azure Blob Storage, ADLS Gen2, Salesforce</dd><dd class="d">Streamed customer feedback from web and social into BigQuery. Pulled 8 sources into one data lake.</dd></div>
-      <div><dt>Warehouse</dt><dd class="t">Snowflake, BigQuery, dbt (incremental models, snapshots, tests, docs)</dd><dd class="d">Snowflake ELT into fact and dimension tables, with clustering keys and warehouse sizing tuned for query time and cost. dbt staging and mart models with tests and lineage.</dd></div>
-      <div><dt>Lakehouse</dt><dd class="t">Databricks, Delta Lake, Apache Spark (PySpark, Spark SQL), Scala, Hadoop, Hive</dd><dd class="d">Bronze, silver and gold layers with Delta Lake MERGE upserts. 500+ GB a day on YARN, 3× faster than the Hive and Teradata queries it replaced.</dd></div>
-      <div><dt>Model the data</dt><dd class="t">Dimensional modeling, star schema, SCD Type 2, source-to-target mapping</dd><dd class="d">SCD Type 2 history through dbt snapshots, and unique, not_null and relationship tests before data is published.</dd></div>
-      <div><dt>Orchestrate</dt><dd class="t">Apache Airflow, Cloud Composer, Databricks Workflows</dd><dd class="d">Raised on-time SLA delivery from 78% to 98% and cut manual ETL work by 40%, with failure alerts and retry handling.</dd></div>
-      <div><dt>Store</dt><dd class="t">Oracle, MySQL, Cassandra, Teradata</dd><dd class="d">Migrated 200M+ records from Sybase to Oracle with every record reconciled.</dd></div>
-      <div><dt>Ship and run</dt><dd class="t">Git/GitHub, CI/CD (Cloud Build), Docker, Kubernetes (GKE, EKS), MLflow, FastAPI, Vertex AI</dd><dd class="d">Model releases in 3 days instead of 2 weeks. 99.9% serving availability. BERT and TF-IDF NLP pipelines in production.</dd></div>
-      <div><dt>Clouds</dt><dd class="t">GCP, AWS, Azure</dd><dd class="d">Most of my work is on GCP. Azure Data Engineer Associate (DP-203) certified.</dd></div>
-    </dl>
-  </div>
-</div>
-
-<!-- EXPERIENCE -->
-<div class="view" id="v-experience" tabindex="-1">
-  <div class="wrap">
-    <h2>Experience</h2>
-    <article class="job">
-      <div><h3>Express Scripts (Cigna Group)</h3><p class="meta">Data Engineer<br>January 2024 to present<br>Healthcare (PBM), HIPAA-regulated</p></div>
-      <ul>
-        <li>Built production ETL/ELT pipelines in Python and Apache Airflow (Cloud Composer) loading BigQuery, with failure alerts and retry handling. <b>Cut manual ETL work by 40%</b> and raised on-time SLA delivery <b>from 78% to 98%</b>.</li>
-        <li>Built <b>Snowflake ELT</b> for healthcare analytics: loaded raw files from cloud storage and wrote SQL transformations into fact and dimension tables in a <b>star schema</b>, then tuned clustering keys and warehouse sizing to cut query time and compute cost.</li>
-        <li>Developed <b>dbt</b> staging and mart models on Snowflake: incremental models for new and changed rows, snapshots for <b>SCD Type 2</b> history, and data quality tests (unique, not_null, relationships) with docs and lineage.</li>
-        <li>Deployed Scala and Spark jobs on YARN that process <b>500+ GB of batch data a day</b>, running <b>3× faster</b> than the Hive and Teradata queries they replaced, through partitioning and Spark SQL plan tuning.</li>
-        <li>Built Apache Beam pipelines on Dataflow that stream web and social feedback into BigQuery for near-real-time dashboards.</li>
-        <li>Set up CI/CD with Cloud Build, MLflow and GKE, including automated validation gates. Model release time went <b>from 2 weeks to 3 days</b>, and GKE and EKS autoscaling held <b>99.9% availability</b> through peak enrollment.</li>
-        <li>Productionized NLP pipelines on Vertex AI: fine-tuned BERT to score sentiment on <b>1M+ member interactions a month</b>, and classified <b>500K+ feedback records a month</b> at <b>94% accuracy</b> with TF-IDF.</li>
-      </ul>
-    </article>
-    <article class="job">
-      <div><h3>Grasp Technologies Pvt. Ltd.</h3><p class="meta">Data Engineer, India<br>March 2021 to November 2022<br>Technology services</p></div>
-      <ul>
-        <li>Built <b>Databricks lakehouse</b> pipelines in PySpark with bronze, silver and gold (medallion) layers, using <b>Delta Lake MERGE</b> for incremental upserts and Databricks Workflows for scheduling.</li>
-        <li>Wrote Spark and Scala jobs on Hadoop and Hive for text processing over multi-terabyte datasets. Run time fell <b>from 8 hours to under 3</b>.</li>
-        <li>Built Python ingestion pipelines from Salesforce, AWS S3 and Azure Blob Storage/ADLS Gen2, consolidating <b>8 sources into one data lake</b> used by 100+ analysts.</li>
-        <li>Migrated <b>200M+ records</b> from Sybase to Oracle using mapping documents and SQL transformation scripts, and reconciled 100% of records with no data loss.</li>
-        <li>Built a Pub/Sub and Dataflow pipeline that routes <b>500K+ customer-support queries a month</b> into BigQuery in real time for an NLP chatbot.</li>
-        <li>Served ML model predictions through FastAPI services with <b>p95 latency under 100 ms</b> for 5+ downstream applications, with training and inference containerized in Docker.</li>
-      </ul>
-    </article>
-
-    <h3 class="sub-h">Education and certification</h3>
-    <dl class="edu">
-      <div><dt>May 2025</dt><dd><b>M.S., Information Systems</b>, Indiana Tech, Fort Wayne, IN. GPA 3.6/4.0.</dd></div>
-      <div><dt>August 2022</dt><dd><b>B.Tech., Computer Science and Engineering</b>, Bharat Institute of Engineering and Technology, India.</dd></div>
-      <div><dt>Microsoft Certified</dt><dd><b>Azure Data Engineer Associate</b> (DP-203).</dd></div>
-      <div><dt>HackerRank Certified</dt><dd><b>Python</b> and <b>SQL (Advanced)</b>.</dd></div>
-    </dl>
-  </div>
-</div>
-
-<!-- PROJECTS -->
-<div class="view" id="v-projects" tabindex="-1">
-  <div class="wrap">
-    <h2>Projects</h2>
-    <div class="feat">
-      <div>
-        <h3>AI Health Vault</h3>
-        <p>Working with healthcare data, I kept seeing how hard it is for patients to read their own records. So I built a place to upload medical PDFs, get a structured summary of each one, and ask questions that are answered only from your own documents.</p>
-        <p class="made">I designed and built all of it: a <b>FastAPI</b> service that extracts text with <b>PyMuPDF</b> and retrieves the relevant chunks for each question, a data layer on <b>PostgreSQL</b> with private <b>AWS S3</b> storage, and a <b>Next.js</b> front end. It runs on Vercel and Render. The demo uses synthetic records.</p>
-        <div class="acts">
-          <a class="btn" href="https://ai-health-vault.vercel.app" target="_blank" rel="noopener">Open the live app <svg class="ic"><use href="#i-out"/></svg></a>
-          <a class="lk" href="https://github.com/shivasaibatharaju-data/ai-health-vault" target="_blank" rel="noopener">Read the code <svg class="ic"><use href="#i-out"/></svg></a>
-          <a class="lk" href="https://ai-health-vault-api.onrender.com/docs" target="_blank" rel="noopener">API docs <svg class="ic"><use href="#i-out"/></svg></a>
-        </div>
-      </div>
-      <a class="shot" href="https://ai-health-vault.vercel.app" target="_blank" rel="noopener" aria-label="Open the AI Health Vault live app">
-        <img src="assets/ai-health-vault.png" alt="The AI Health Vault dashboard: uploaded medical records, their AI summaries and a health timeline" width="1440" height="1000">
+  <a class="skip button" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>Shiva Sai Batharaju<small>Data Engineer</small></span>
       </a>
+      <nav aria-label="Main navigation">
+        <a href="#results">Impact</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button outline header-resume" href="assets/ShivaSai_Batharaju_Resume.pdf" aria-label="Open résumé PDF">Résumé <span class="pdf" aria-hidden="true">PDF</span></a>
     </div>
+  </header>
 
-    <div class="plist">
-      <div>
-        <div><h3>MindSpace Data Platform</h3><p class="ctx">Indiana Tech, March to May 2025</p></div>
-        <p>A micro-certification platform with courses, progress tracking and verifiable certificates. <b>I led data engineering</b>: Firebase-to-ClickHouse event pipelines, and Grafana and Prometheus monitoring with anomaly alerts.</p>
-        <p class="tl">Firebase, ClickHouse, Grafana, Prometheus, React</p>
+  <main id="main">
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow location"><span aria-hidden="true"></span>Cleveland, Ohio</p>
+        <h1 id="hero-title">Data Engineer</h1>
+        <p class="hero-lede">I build reliable pipelines for healthcare analytics.</p>
+        <p class="hero-description">At Express Scripts, I build and operate batch and streaming pipelines, model data for analysts, and use retries, alerts, and data quality tests to keep delivery on schedule.</p>
+        <div class="actions">
+          <a class="button primary" href="#results">Explore my work</a>
+          <a class="button outline" href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a>
+        </div>
+        <p class="hero-stack">Python <span>·</span> SQL <span>·</span> Spark <span>·</span> Airflow <span>·</span> Snowflake <span>·</span> dbt</p>
       </div>
-      <div>
-        <div><h3>ATM Cash Demand Forecasting</h3><p class="ctx">Time-series forecasting</p></div>
-        <p>A hybrid LSTM and ARIMA model that forecasts how much cash each ATM will need. <b>25% more accurate</b> than an ARIMA-only baseline.</p>
-        <p class="tl">Python, LSTM, ARIMA</p>
+
+      <figure class="pipeline">
+        <figcaption>
+          <p class="eyebrow">Express Scripts · Production</p>
+          <h2>Healthcare feedback pipeline</h2>
+          <p>From web and social events to near-real-time dashboards.</p>
+        </figcaption>
+        <ol class="pipeline-steps">
+          <li><span class="step-index" aria-hidden="true">01</span><span><strong>Capture</strong><small>Web and social feedback</small></span><span class="step-tech">Pub/Sub</span></li>
+          <li><span class="step-index" aria-hidden="true">02</span><span><strong>Process</strong><small>Streaming transformation</small></span><span class="step-tech">Beam / Dataflow</span></li>
+          <li><span class="step-index" aria-hidden="true">03</span><span><strong>Store</strong><small>Query-ready feedback</small></span><span class="step-tech">BigQuery</span></li>
+          <li><span class="step-index" aria-hidden="true">04</span><span><strong>Deliver</strong><small>Feedback trends</small></span><span class="step-tech">Dashboards</span></li>
+        </ol>
+      </figure>
+    </section>
+
+    <section class="impact wrap" id="results" aria-labelledby="impact-title">
+      <div class="section-head">
+        <h2 id="impact-title">Production impact</h2>
       </div>
-      <div>
-        <div><h3>Credit Card Fraud Detection</h3><p class="ctx">Anomaly detection</p></div>
-        <p>An anomaly-detection model on card transaction data using a One-Class SVM with PCA. <b>22% fewer false positives</b> than the baseline.</p>
-        <p class="tl">Python, One-Class SVM, PCA</p>
+      <div class="metrics">
+        <article class="metric">
+          <p class="eyebrow">Pipeline reliability</p>
+          <h3>78% to 98%</h3>
+          <p>On-time SLA delivery after adding Airflow retries and failure alerts to BigQuery ETL.</p>
+          <a href="#express-scripts">Express Scripts</a>
+        </article>
+        <article class="metric">
+          <p class="eyebrow">Batch performance</p>
+          <h3>3× faster</h3>
+          <p>Spark jobs process 500+ GB per day after partition and query-plan tuning.</p>
+          <a href="#express-scripts">Express Scripts</a>
+        </article>
+        <article class="metric">
+          <p class="eyebrow">Migration accuracy</p>
+          <h3>200M+</h3>
+          <p>Records migrated from Sybase to Oracle with every record reconciled.</p>
+          <a href="#grasp">Grasp Technologies</a>
+        </article>
       </div>
-      <div>
-        <div><h3>Secure Data Transfer with Image Steganography</h3><p class="ctx">B.Tech final-year project</p></div>
-        <p>A Java web application that encrypts a message, hides it inside an image, and recovers it on the other side.</p>
-        <p class="tl">Java, JSP, Tomcat</p>
+    </section>
+
+    <section class="work-band" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="projects-title">Selected projects</h2>
+          <a href="https://github.com/shivasaibatharaju-data">GitHub profile</a>
+        </div>
+        <article class="featured">
+          <div class="featured-copy">
+            <p class="eyebrow">Independent project · Public code</p>
+            <h3>AI Health Vault</h3>
+            <p>I built a document pipeline that turns scattered medical PDFs into searchable records, structured summaries, and answers grounded in the uploaded documents.</p>
+            <div class="actions">
+              <a class="button primary" href="https://github.com/shivasaibatharaju-data/ai-health-vault">View source code</a>
+              <a class="button outline" href="https://ai-health-vault.vercel.app">Open live demo</a>
+            </div>
+            <p class="project-note">Try the demo with synthetic records only.</p>
+          </div>
+          <figure class="project-shot">
+            <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard with medical record summaries, recent records, and a health timeline" loading="lazy" decoding="async">
+          </figure>
+          <div class="project-flow">
+            <div>
+              <h4>Ingest &amp; extract</h4>
+              <p>FastAPI validates uploads. PyMuPDF extracts text from text-based PDFs.</p>
+            </div>
+            <div>
+              <h4>Store &amp; retrieve</h4>
+              <p>SQLite by default, with support for PostgreSQL and private S3. Lexical retrieval finds relevant document chunks.</p>
+            </div>
+            <div>
+              <h4>Serve &amp; summarize</h4>
+              <p>Next.js exposes the records and summaries. Retrieved chunks provide context for answers.</p>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/shivasaibatharaju-data/ai-health-vault/blob/main/docs/architecture.md">Architecture documentation</a>
+            <a href="https://github.com/shivasaibatharaju-data/ai-health-vault#local-setup">Local setup</a>
+          </div>
+        </article>
+
+        <article class="supporting-project">
+          <div>
+            <p class="eyebrow">Indiana Tech · Graduate project</p>
+            <h3>MindSpace Data Platform</h3>
+          </div>
+          <div>
+            <p>I led data engineering for a micro-certification platform. I built Firebase-to-ClickHouse event pipelines and used Grafana and Prometheus to monitor them and flag anomalies.</p>
+            <ul class="tags" aria-label="MindSpace technologies"><li>Firebase</li><li>ClickHouse</li><li>Grafana</li><li>Prometheus</li></ul>
+          </div>
+        </article>
       </div>
-    </div>
-  </div>
-</div>
+    </section>
 
-<!-- CONTACT -->
-<div class="view" id="v-contact" tabindex="-1">
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p class="lead">I'm looking for a data engineering role. Email is the fastest way to reach me.</p>
-    <a class="mail" href="mailto:shivasaibatharaju@gmail.com?subject=Data%20Engineer%20role">shivasaibatharaju@gmail.com</a>
-    <div><button class="copy" id="copy" type="button">Copy address</button></div>
-    <div class="ways">
-      <a class="lk" href="tel:+12164183999">(216) 418-3999</a>
-      <a class="lk" href="https://www.linkedin.com/in/shiva-saii" target="_blank" rel="noopener">LinkedIn <svg class="ic"><use href="#i-out"/></svg></a>
-      <a class="lk" href="https://github.com/shivasaibatharaju-data" target="_blank" rel="noopener">GitHub <svg class="ic"><use href="#i-out"/></svg></a>
-      <a class="lk" href="assets/ShivaSai_Batharaju_Resume.pdf" target="_blank" rel="noopener">Résumé, PDF <svg class="ic dn"><use href="#i-file"/></svg></a>
-    </div>
-  </div>
-</div>
-</main>
+    <section class="experience wrap" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title">Experience</h2>
+        <a href="assets/ShivaSai_Batharaju_Resume.pdf">Full résumé (PDF)</a>
+      </div>
+      <article class="role" id="express-scripts">
+        <div class="role-title">
+          <p class="eyebrow"><time datetime="2024-01">Jan 2024</time> – Present</p>
+          <h3>Express Scripts</h3>
+          <p>Data Engineer · The Cigna Group</p>
+        </div>
+        <ul class="role-details">
+          <li>Built Python and Airflow pipelines on Cloud Composer to load BigQuery. Retries and failure alerts helped cut manual ETL work by 40%.</li>
+          <li>Modeled healthcare analytics in Snowflake using fact and dimension tables. Built dbt incremental models, Type 2 history with snapshots, and uniqueness, null, and relationship tests.</li>
+          <li>Tuned Spark jobs with partitioning and Spark SQL query plans, and built streaming feedback pipelines with Apache Beam and Dataflow.</li>
+        </ul>
+      </article>
+      <article class="role" id="grasp">
+        <div class="role-title">
+          <p class="eyebrow"><time datetime="2021-03">Mar 2021</time> – <time datetime="2022-11">Nov 2022</time></p>
+          <h3>Grasp Technologies</h3>
+          <p>Data Engineer · India</p>
+        </div>
+        <ul class="role-details">
+          <li>Built bronze, silver, and gold layers in Databricks using PySpark and Delta Lake MERGE for incremental upserts.</li>
+          <li>Consolidated eight sources into a single data lake for 100+ analysts and cut multi-terabyte text processing from eight hours to under three.</li>
+          <li>Mapped, transformed, and reconciled the records for a 200M+ record Sybase-to-Oracle migration.</li>
+        </ul>
+      </article>
+      <div class="credentials">
+        <div><p class="eyebrow">Education</p><p><strong>M.S. in Information Systems</strong><br>Indiana Tech · 2025</p></div>
+        <div><p class="eyebrow">Certification earned</p><p><strong>Microsoft Azure Data Engineer Associate</strong><br>DP-203</p></div>
+      </div>
+    </section>
 
-<footer class="foot"><div class="wrap"><span>© <span id="yr">2026</span> Shiva Sai Batharaju, Cleveland, Ohio</span><span class="hint">Scroll past the end of a page to move on</span></div></footer>
-<div class="pull" id="pull" aria-hidden="true"></div>
+    <section class="tools-band" id="tools" aria-labelledby="tools-title">
+      <div class="wrap tools-grid">
+        <h2 id="tools-title">Technical toolkit</h2>
+        <dl>
+          <div><dt>Ingest &amp; process</dt><dd>Python, SQL, Scala, Spark, Pub/Sub, Dataflow, Apache Beam</dd></div>
+          <div><dt>Model &amp; serve</dt><dd>Snowflake, BigQuery, Databricks, Delta Lake, dbt</dd></div>
+          <div><dt>Orchestrate &amp; operate</dt><dd>Airflow, Cloud Composer, Databricks Workflows, Docker, Kubernetes</dd></div>
+        </dl>
+      </div>
+    </section>
 
-<script>
-(function(){
-  var root=document.documentElement, calm=matchMedia('(prefers-reduced-motion: reduce)').matches, M=null;
-  document.getElementById('yr').textContent=new Date().getFullYear();
-
-  /* Motion (motion.dev) drives the springs when it loads; plain Web Animations otherwise. */
-  try{ import('https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm').then(function(m){M=m;}).catch(function(){}); }catch(e){}
-  function move(el,from,to,spring,ms,delay){
-    if(calm||!el) return;
-    try{
-      if(M&&M.animate){
-        M.animate(el,{opacity:[from.o,to.o],y:[from.y,to.y]},spring?{type:'spring',stiffness:210,damping:27,delay:(delay||0)/1000}:{duration:ms/1000,ease:[.4,0,1,1]});
-        return;
-      }
-    }catch(e){}
-    if(el.animate) el.animate([{opacity:from.o,transform:'translateY('+from.y+'px)'},{opacity:to.o,transform:'translateY('+to.y+'px)'}],
-      {duration:spring?700:ms,delay:delay||0,easing:spring?'cubic-bezier(.16,1,.3,1)':'ease-in',fill:'backwards'});
-  }
-
-  /* theme: follows the system until you choose */
-  document.getElementById('mode').addEventListener('click',function(){
-    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme=dark?'light':'dark';
-    try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
-  });
-
-  /* copy email */
-  var copy=document.getElementById('copy');
-  copy.addEventListener('click',function(){
-    if(!navigator.clipboard) return;
-    navigator.clipboard.writeText('shivasaibatharaju@gmail.com').then(function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy address';},1600);});
-  });
-
-  /* pipeline diagram: steps explain themselves, pulses travel the edges */
-  var notes={
-    web:['Web','Customer feedback from web forms, one of the sources I stream into the warehouse.'],
-    social:['Social','Social mentions, streamed alongside the web feedback.'],
-    pubsub:['Pub/Sub','The ingest layer. At Grasp I paired it with Dataflow to route 500K+ support queries a month.'],
-    dataflow:['Dataflow','Apache Beam pipelines I built that stream the feedback into BigQuery.'],
-    bigquery:['BigQuery','The warehouse my Airflow pipelines load. On-time SLA delivery went from 78% to 98%.'],
-    dash:['Dashboards','Where product and clinical teams read member feedback in near real time.'],
-    bert:['BERT','A classifier I fine-tuned on Vertex AI. It scores sentiment on 1M+ member interactions a month.'],
-    gke:['GKE','Autoscaled model serving on Kubernetes, at 99.9% availability through peak enrollment.']
-  }, note=document.getElementById('note'), nodes=[].slice.call(document.querySelectorAll('.dag .node'));
-  function pick(g){
-    var c=notes[g.dataset.k]; if(!c) return;
-    nodes.forEach(function(n){n.classList.toggle('sel',n===g);});
-    note.innerHTML='<b>'+c[0]+'.</b> '+c[1];
-    move(note,{o:0,y:6},{o:1,y:0},true);
-  }
-  nodes.forEach(function(g){
-    g.addEventListener('click',function(){pick(g);});
-    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g);}});
-  });
-  var NS='http://www.w3.org/2000/svg', dots=document.getElementById('dots'), drawn=false;
-  function pulses(){
-    if(calm||dots.childNodes.length) return;
-    [['e1',2.4,0],['e2',2.8,.5],['e3',1.3,.3],['e4',1.3,.7],['e5',1.9,.2],['e6',2.6,1],['e7',1.5,.6]].forEach(function(e){
-      var c=document.createElementNS(NS,'circle'); c.setAttribute('r','2.8'); c.setAttribute('class','dot');
-      var a=document.createElementNS(NS,'animateMotion'); a.setAttribute('dur',e[1]+'s'); a.setAttribute('begin',e[2]+'s'); a.setAttribute('repeatCount','indefinite');
-      var m=document.createElementNS(NS,'mpath'); m.setAttribute('href','#'+e[0]); m.setAttributeNS('http://www.w3.org/1999/xlink','href','#'+e[0]);
-      a.appendChild(m); c.appendChild(a); dots.appendChild(c);
-    });
-  }
-  /* the one authored moment: the pipeline draws itself in, then starts carrying data */
-  function drawIn(){
-    if(drawn||calm) return; drawn=true;
-    [].forEach.call(document.querySelectorAll('.dag .edge'),function(p,i){
-      var L=p.getTotalLength?p.getTotalLength():120;
-      if(p.animate) p.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:700,delay:350+i*110,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
-    });
-    nodes.forEach(function(n,i){ if(n.animate) n.animate([{opacity:0},{opacity:1}],{duration:500,delay:200+i*70,easing:'ease-out',fill:'backwards'}); });
-    setTimeout(pulses,1500);
-  }
-
-  /* pages */
-  var order=['home','results','tools','experience','projects','contact'],
-      names={home:'Home',results:'Results',tools:'Tools',experience:'Experience',projects:'Projects',contact:'Contact'},
-      views={}, tabs=[].slice.call(document.querySelectorAll('#tabs a')), bar=document.getElementById('bar'),
-      pull=document.getElementById('pull'), cur=null, busy=false, cool=0;
-  order.forEach(function(n,i){
-    var v=views[n]=document.getElementById('v-'+n), nx=order[i+1], d=document.createElement('div');
-    d.className='wrap next';
-    d.innerHTML=nx?'<a href="#'+nx+'" data-go="'+nx+'"><span><small>Next</small><br><b>'+names[nx]+' <svg class="ic"><use href="#i-down"/></svg></b></span><small>Keep scrolling, or click</small></a>'
-                  :'<a href="#home" data-go="home"><span><small>That is everything</small><br><b>Back to the start</b></span></a>';
-    v.appendChild(d);
-  });
-  function mark(n,snap){
-    tabs.forEach(function(a){
-      if(a.dataset.go===n){
-        a.setAttribute('aria-current','page');
-        var x=a.offsetLeft, w=a.offsetWidth;
-        if(!snap&&!calm&&M&&M.animate){try{M.animate(bar,{x:x,width:w},{type:'spring',stiffness:320,damping:32});return;}catch(e){}}
-        bar.style.transition=snap||calm?'none':'transform .55s cubic-bezier(.16,1,.3,1),width .55s cubic-bezier(.16,1,.3,1)';
-        bar.style.transform='translateX('+x+'px)'; bar.style.width=w+'px';
-      } else a.removeAttribute('aria-current');
-    });
-  }
-  function show(n,dir,land,animate){
-    var v=views[n]; v.classList.add('on'); cur=n;
-    scrollTo({top:land==='end'?document.documentElement.scrollHeight:0,left:0,behavior:'instant'});
-    document.title=(n==='home'?'':names[n]+' · ')+'Shiva Sai Batharaju, Data Engineer';
-    if(animate) move(v,{o:0,y:dir*44},{o:1,y:0},true);
-    if(n==='home') drawIn();
-  }
-  function go(n,opt){
-    opt=opt||{};
-    if(!views[n]||n===cur||busy) return;
-    if(opt.push!==false){try{history.pushState(null,'','#'+n);}catch(e){}}
-    var old=views[cur], dir=order.indexOf(n)>order.indexOf(cur)?1:-1;
-    mark(n);
-    if(calm){old.classList.remove('on');show(n,dir,opt.land,false);return;}
-    busy=true; cool=performance.now()+900;
-    move(old,{o:1,y:0},{o:0,y:-dir*20},false,170);
-    setTimeout(function(){
-      old.classList.remove('on'); old.style.opacity=''; old.style.transform='';
-      show(n,dir,opt.land,true);
-      setTimeout(function(){busy=false;},380);
-    },165);
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('[data-go]'); if(!a) return;
-    e.preventDefault(); go(a.dataset.go);
-  });
-  addEventListener('popstate',function(){go(location.hash.slice(1)||'home',{push:false});});
-
-  /* scrolling or swiping past the end of a page moves to the next one; past the top, the previous */
-  function atEnd(){return innerHeight+scrollY>=document.documentElement.scrollHeight-2;}
-  function atTop(){return scrollY<=0;}
-  function step(d,land){var n=order[order.indexOf(cur)+d]; if(n&&!busy){setPull(0);go(n,{land:land});return true;} return false;}
-  function setPull(p,up){pull.classList.toggle('up',!!up);pull.style.transition=p?'none':'transform .35s cubic-bezier(.16,1,.3,1)';pull.style.transform='scaleX('+Math.max(0,Math.min(1,p))+')';}
-  var acc=0, armed=0, lastWheel=0, idle;
-  addEventListener('wheel',function(e){
-    var now=performance.now(), d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1), s=d>0?1:-1;
-    if(!d||busy||now<cool||e.ctrlKey) return;
-    if(now-lastWheel>200){acc=0; armed=(s>0&&atEnd())?1:(s<0&&atTop())?-1:0;}   /* a fresh gesture has to begin at the edge */
-    lastWheel=now;
-    if(!armed||s!==armed){acc=0;setPull(0);return;}
-    if(!order[order.indexOf(cur)+armed]) return;
-    acc+=Math.abs(d); setPull(acc/170,armed<0);
-    clearTimeout(idle); idle=setTimeout(function(){acc=0;setPull(0);},260);
-    if(acc>=170){acc=0;armed=0;step(s,s<0?'end':'top');}
-  },{passive:true});
-  var ty=0, tArm=0, tDy=0;
-  addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tDy=0;tArm=busy?0:(atEnd()?1:0)|(atTop()?2:0);},{passive:true});
-  addEventListener('touchmove',function(e){
-    if(!tArm) return; tDy=ty-e.touches[0].clientY;
-    if(tDy>0&&(tArm&1)&&order[order.indexOf(cur)+1]) setPull(tDy/80,false);
-    else if(tDy<0&&(tArm&2)&&order[order.indexOf(cur)-1]) setPull(-tDy/80,true);
-    else setPull(0);
-  },{passive:true});
-  addEventListener('touchend',function(){
-    if(tArm&&tDy>80&&(tArm&1)) step(1,'top'); else if(tArm&&tDy<-80&&(tArm&2)) step(-1,'end'); else setPull(0);
-    tArm=0;
-  },{passive:true});
-  addEventListener('keydown',function(e){
-    if(e.altKey||e.ctrlKey||e.metaKey) return;
-    var t=e.target; if(t&&t.closest&&t.closest('input,textarea,select,.dag')) return;
-    var k=e.key;
-    if(k==='ArrowRight'){if(step(1,'top'))e.preventDefault();}
-    else if(k==='ArrowLeft'){if(step(-1,'top'))e.preventDefault();}
-    else if((k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey&&t===document.body))&&atEnd()){if(step(1,'top'))e.preventDefault();}
-    else if((k==='ArrowUp'||k==='PageUp')&&atTop()){if(step(-1,'end'))e.preventDefault();}
-  });
-
-  /* start */
-  var start=location.hash.slice(1); if(!views[start]) start='home';
-  order.forEach(function(n){views[n].classList.remove('on');});
-  show(start,1,'top',false); mark(start,true);
-  if(start==='home') [].forEach.call(document.querySelectorAll('#v-home [data-in]'),function(el,i){move(el,{o:0,y:22},{o:1,y:0},true,0,i*90);});
-  var fix=function(){mark(cur,true);};
-  addEventListener('resize',fix); addEventListener('load',fix);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fix);
-})();
-</script>
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Open to data engineering roles</p>
+        <h2 id="contact-title">Get in touch</h2>
+        <a class="contact-email" href="mailto:shivasaibatharaju@gmail.com">shivasaibatharaju@gmail.com</a>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="mailto:shivasaibatharaju@gmail.com?subject=Data%20Engineer%20role">Email Shiva</a>
+        <a class="button light-outline" href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a>
+        <a class="button light-outline" href="https://github.com/shivasaibatharaju-data">GitHub</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Shiva Sai Batharaju · Cleveland, Ohio</span>
+    <a href="#home">Back to top</a>
+  </footer>
 </body>
 </html>
