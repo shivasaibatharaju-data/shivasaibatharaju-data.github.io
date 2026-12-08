@@ -141,8 +141,6 @@ const narrationPath = "assets/narration/";
 const mutePreference = "portfolio-tour-muted";
 const opensAtHero = ["", "#top", "#home", "#main"].includes(location.hash) && window.scrollY < 64;
 let heroVisible = opensAtHero;
-let openingAutoplay = opensAtHero && !visitorMutedVoice();
-let followAfterIntro = openingAutoplay;
 let following = false;
 let walking = false;
 let walkFrame = 0;
@@ -151,7 +149,7 @@ let queuedStop = null;
 let cueSheet = {};
 let tourIndex = 0;
 let tourVisible = false;
-let tourPlaying = !reducedMotion.matches;
+let tourPlaying = opensAtHero || !reducedMotion.matches;
 let tourFinished = false;
 let voiceEnabled = false;
 let loadedChapter;
@@ -237,20 +235,15 @@ function startNarration() {
   }
   if (!narration.paused) return;
   if (narration.ended) narration.currentTime = 0;
-  const automatic = openingAutoplay;
-  openingAutoplay = false;
   narration.play().then(() => {
     tourError.hidden = true;
   }).catch(error => {
     if (error.name === "AbortError" || !voiceEnabled || loadedChapter !== chapter) return;
     setVoice(false);
-    followAfterIntro = false;
     queuedStop = null;
     if (tourIndex === tourPanels.length - 1) {
       tourPlaying = false;
       tourFinished = true;
-    } else if (automatic && reducedMotion.matches) {
-      tourPlaying = false;
     }
     tourError.textContent = error.name === "NotAllowedError"
       ? "Your browser requires a tap before playing sound."
@@ -278,7 +271,6 @@ function scheduleTour() {
 // Keep using the same audio element and caption card throughout the tour.
 function startFollowing() {
   following = true;
-  followAfterIntro = false;
   document.body.classList.add("is-following");
   guide.hidden = false;
   guide.insertBefore(tourError, captionDock);
@@ -296,7 +288,6 @@ function clearWalk() {
 }
 
 function stopFollowing() {
-  followAfterIntro = false;
   following = false;
   document.body.classList.remove("is-following");
   tourPlaying = false;
@@ -422,7 +413,6 @@ function stepTour(offset) {
     syncTourControls();
     return;
   }
-  followAfterIntro = false;
   tourPlaying = voiceEnabled || following;
   showTourPanel(destination, true);
 }
@@ -451,7 +441,6 @@ stopFollowingButton.addEventListener("click", () => {
   (header.querySelector("[aria-current]") || followButton).focus({ preventScroll: true });
 });
 for (const button of voiceToggles) button.addEventListener("click", () => {
-  openingAutoplay = false;
   setVoice(!voiceEnabled);
   saveMutePreference(!voiceEnabled);
   tourError.hidden = true;
@@ -459,10 +448,8 @@ for (const button of voiceToggles) button.addEventListener("click", () => {
     heroVisible = true;
     tourPlaying = true;
     tourFinished = false;
-    followAfterIntro = !following && tourIndex === 0;
     if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
   } else {
-    followAfterIntro = false;
     queuedStop = null;
     narration.pause();
     stopSpeechAnimation();
@@ -486,7 +473,6 @@ narration.addEventListener("ended", () => {
   if (!voiceEnabled || !tourPlaying) return;
   const nextStop = queuedStop ?? tourIndex + 1;
   if (nextStop < tourPanels.length) {
-    if (tourIndex === 0 && followAfterIntro) startFollowing();
     showTourPanel(nextStop);
   } else {
     tourPlaying = false;
@@ -498,7 +484,6 @@ narration.addEventListener("ended", () => {
 // Let visitors take over the page without the next chapter jumping away.
 function stopForManualScroll(event) {
   if (guide.contains(event.target)) return;
-  followAfterIntro = false;
   if (following) stopFollowing();
 }
 window.addEventListener("wheel", stopForManualScroll, { passive: true });
@@ -510,7 +495,6 @@ window.addEventListener("resize", () => {
 }, { passive: true });
 document.addEventListener("click", event => {
   if (!event.target.closest("a[href^='#']")) return;
-  followAfterIntro = false;
   if (following) stopFollowing();
 });
 document.addEventListener("keydown", event => {
@@ -556,9 +540,10 @@ tourCount.hidden = false;
 tourControls.hidden = false;
 voiceToggles[0].hidden = false;
 followButton.hidden = false;
-if (openingAutoplay) {
-  setVoice(true);
-  tourPlaying = true;
+if (opensAtHero) {
+  // Open the captions before attempting audio so blocked sound can fall back to a timed tour.
+  startFollowing();
+  setVoice(!visitorMutedVoice());
 }
 syncTourControls();
 
