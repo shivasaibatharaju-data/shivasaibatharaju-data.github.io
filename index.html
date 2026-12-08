@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shiva Sai Batharaju | Data Engineer</title>
-  <meta name="description" content="Shiva Sai Batharaju, data engineer in Cleveland. Read about his healthcare data work at Express Scripts and explore the code behind AI Health Vault.">
+  <meta name="description" content="Shiva Sai Batharaju builds healthcare data pipelines at Express Scripts. Explore his production work and the code behind his personal project, AI Health Vault.">
   <link rel="canonical" href="https://shivasaibatharaju-data.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shiva Sai Batharaju | Data Engineer">
   <meta property="og:description" content="Healthcare data work, lessons from production pipelines, and projects with public code.">
   <meta property="og:url" content="https://shivasaibatharaju-data.github.io/">
-  <meta name="theme-color" content="#fbf7ef">
+  <meta name="theme-color" content="#152822">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23fbfaf7'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='48' text-anchor='middle' fill='%23933124'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=3">
+  <link rel="stylesheet" href="assets/portfolio.css?v=4">
   <script src="assets/portfolio.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -33,33 +33,43 @@
     <span class="reading-progress" aria-hidden="true"></span>
   </header>
 
-  <main class="wrap" id="main">
-    <section class="intro" id="home" aria-labelledby="hero-title">
-      <div class="intro-copy">
-        <p class="intro-role">Data Engineer <span aria-hidden="true">·</span> Cleveland, Ohio</p>
-        <h1 id="hero-title">Shiva Sai <em>Batharaju</em></h1>
-        <p class="intro-text">Hi, I’m Shiva. I work on healthcare data at Express Scripts. Some days I’m figuring out why a Spark job takes too long. Other days I’m deciding how to keep a history of changes in a Snowflake table.</p>
-        <ul class="links intro-links">
-          <li><a class="button primary-button" href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a></li>
-          <li><a href="mailto:shivasaibatharaju@gmail.com">Email me</a></li>
-          <li><a href="https://github.com/shivasaibatharaju-data">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a></li>
-        </ul>
-        <p class="availability"><span aria-hidden="true"></span>Open to data engineering roles</p>
-      </div>
-      <figure class="postcard">
-        <div class="postcard-photo">
-          <img src="assets/cleveland.jpg" width="1280" height="852" alt="The Cleveland skyline across Lake Erie, with tree-lined parkland along the shore" fetchpriority="high">
+  <main id="main">
+    <section class="hero-band" id="home" aria-labelledby="hero-title">
+      <div class="wrap intro">
+        <div class="intro-copy">
+          <p class="intro-role">Data Engineer at Express Scripts</p>
+          <h1 id="hero-title">Shiva Sai <em>Batharaju</em></h1>
+          <p class="intro-text">Hi, I’m Shiva. I build data pipelines for healthcare analytics. I also work on the messy parts, like figuring out why a job ran late or catching a change in the source before it affects someone’s report.</p>
+          <ul class="links intro-links">
+            <li><a class="button primary-button" href="#experience">Explore my work</a></li>
+            <li><a class="button resume-button" href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a></li>
+          </ul>
         </div>
-        <figcaption>
-          <span class="postcard-place">Cleveland, Ohio</span>
-          <span class="postcard-credit"><a href="https://commons.wikimedia.org/wiki/File:Cleveland_skyline_from_Edgewater_Park,_May_2025.jpg">Photo by Eric Drost</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
-        </figcaption>
-      </figure>
+
+        <a class="hero-project" href="#health-vault" aria-labelledby="hero-project-title hero-project-action">
+          <div class="hero-project-copy">
+            <p class="hero-project-label">A project I built</p>
+            <h2 id="hero-project-title">AI Health Vault</h2>
+            <p>I wanted a way to find answers across a stack of medical PDFs.</p>
+          </div>
+          <div class="hero-project-window">
+            <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="" fetchpriority="high">
+          </div>
+          <p class="hero-project-action" id="hero-project-action">Read the case study</p>
+        </a>
+
+        <div class="hero-result">
+          <p class="result-number">78% <i>to</i> 98%</p>
+          <p>On-time data delivery after I added retries and failure alerts to Airflow jobs at Express Scripts.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Work</h2>
+    <section class="wrap section experience" id="experience" aria-labelledby="experience-title">
+      <div class="section-intro">
+        <h2 id="experience-title">Work</h2>
+        <p>At Grasp Technologies, I worked on moving and reconciling data. At Express Scripts, I’ve brought that same attention to how healthcare data is modeled, tested, and delivered.</p>
+      </div>
       <div class="work-list" id="results">
         <article class="entry" id="express-scripts">
           <div class="entry-context">
@@ -95,7 +105,7 @@
       </div>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
       <article class="entry" id="health-vault">
         <div class="entry-context">
@@ -136,7 +146,7 @@
       </article>
     </section>
 
-    <section class="section background" id="tools" aria-labelledby="background-title">
+    <section class="wrap section background" id="tools" aria-labelledby="background-title">
       <h2 id="background-title">Background</h2>
       <dl>
         <div><dt>Tools I work with</dt><dd>Python, SQL, Scala, Airflow, Spark, Snowflake, dbt, BigQuery, and Databricks</dd></div>
@@ -145,9 +155,10 @@
       </dl>
     </section>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Get in touch</h2>
       <div>
+        <p class="availability"><span aria-hidden="true"></span>Open to data engineering roles</p>
         <p><a class="email" href="mailto:shivasaibatharaju@gmail.com">shivasaibatharaju@gmail.com</a></p>
         <ul class="links">
           <li><a href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a></li>
