@@ -249,7 +249,7 @@ function startNarration() {
       tourFinished = true;
     }
     tourError.textContent = voiceNeedsGesture
-      ? "Tap anywhere to hear the avatar."
+      ? "Tap anywhere to hear the introduction."
       : "Sound couldn’t start. Select Turn voice on to try again.";
     tourError.hidden = false;
     syncTourControls();
@@ -448,12 +448,20 @@ stopFollowingButton.addEventListener("click", () => {
 });
 
 function enableNarration() {
+  const restartIntroduction = voiceNeedsGesture && following;
   setVoice(true);
   tourError.hidden = true;
   heroVisible = true;
   tourPlaying = true;
   tourFinished = false;
-  if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
+  const chapterIndex = restartIntroduction ? 0 : tourIndex;
+  if (loadedChapter === tourPanels[chapterIndex].dataset.narration) narration.currentTime = 0;
+  if (restartIntroduction) {
+    // Return before playing so the browser can start the introduction in this same tap.
+    window.scrollTo({ top: 0, behavior: "instant" });
+    showTourPanel(0, true);
+    return;
+  }
   // A click during a walk still has to call play while the browser grants user activation.
   if (walking) startNarration();
   syncTourControls();
