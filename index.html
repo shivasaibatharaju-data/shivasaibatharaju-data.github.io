@@ -4,208 +4,153 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shiva Sai Batharaju | Data Engineer</title>
-  <meta name="description" content="Shiva Sai Batharaju is a data engineer in Cleveland, Ohio. Explore his work in healthcare data pipelines, orchestration, data modeling, and cloud analytics.">
+  <meta name="description" content="Shiva Sai Batharaju, data engineer in Cleveland. Read about his healthcare data work at Express Scripts and explore the code behind AI Health Vault.">
   <link rel="canonical" href="https://shivasaibatharaju-data.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Shiva Sai Batharaju | Data Engineer">
-  <meta property="og:description" content="Production data pipelines, measurable results, and a public healthcare data project.">
+  <meta property="og:description" content="Healthcare data work, lessons from production pipelines, and projects with public code.">
   <meta property="og:url" content="https://shivasaibatharaju-data.github.io/">
-  <meta name="theme-color" content="#f6f7f0">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317211c'/%3E%3Cpath d='M16 21h15v22h17' stroke='%23cffb67' stroke-width='5' fill='none'/%3E%3Ccircle cx='16' cy='21' r='6' fill='%23cffb67'/%3E%3Ccircle cx='48' cy='43' r='6' fill='%23cffb67'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23fbfaf7'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='48' text-anchor='middle' fill='%23933124'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/portfolio.css?v=2">
 </head>
-
-<body>
-  <a class="skip button" href="#main">Skip to content</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home">
-        <span class="brand-mark" aria-hidden="true">SB</span>
-        <span>Shiva Sai Batharaju<small>Data Engineer</small></span>
-      </a>
+      <a class="wordmark" href="#top" aria-label="Shiva Sai Batharaju, home">Shiva Sai Batharaju<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
-        <a href="#results">Impact</a>
+        <a href="#experience">Work</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
+        <a class="resume" href="assets/ShivaSai_Batharaju_Resume.pdf" aria-label="Open résumé PDF">Résumé</a>
       </nav>
-      <a class="button outline header-resume" href="assets/ShivaSai_Batharaju_Resume.pdf" aria-label="Open résumé PDF">Résumé <span class="pdf" aria-hidden="true">PDF</span></a>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero wrap" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow location"><span aria-hidden="true"></span>Cleveland, Ohio</p>
-        <h1 id="hero-title">Data Engineer</h1>
-        <p class="hero-lede">I build reliable pipelines for healthcare analytics.</p>
-        <p class="hero-description">At Express Scripts, I build and operate batch and streaming pipelines, model data for analysts, and use retries, alerts, and data quality tests to keep delivery on schedule.</p>
-        <div class="actions">
-          <a class="button primary" href="#results">Explore my work</a>
-          <a class="button outline" href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a>
-        </div>
-        <p class="hero-stack">Python <span>·</span> SQL <span>·</span> Spark <span>·</span> Airflow <span>·</span> Snowflake <span>·</span> dbt</p>
-      </div>
-
-      <figure class="pipeline">
-        <figcaption>
-          <p class="eyebrow">Express Scripts · Production</p>
-          <h2>Healthcare feedback pipeline</h2>
-          <p>From web and social events to near-real-time dashboards.</p>
-        </figcaption>
-        <ol class="pipeline-steps">
-          <li><span class="step-index" aria-hidden="true">01</span><span><strong>Capture</strong><small>Web and social feedback</small></span><span class="step-tech">Pub/Sub</span></li>
-          <li><span class="step-index" aria-hidden="true">02</span><span><strong>Process</strong><small>Streaming transformation</small></span><span class="step-tech">Beam / Dataflow</span></li>
-          <li><span class="step-index" aria-hidden="true">03</span><span><strong>Store</strong><small>Query-ready feedback</small></span><span class="step-tech">BigQuery</span></li>
-          <li><span class="step-index" aria-hidden="true">04</span><span><strong>Deliver</strong><small>Feedback trends</small></span><span class="step-tech">Dashboards</span></li>
-        </ol>
-      </figure>
-    </section>
-
-    <section class="impact wrap" id="results" aria-labelledby="impact-title">
-      <div class="section-head">
-        <h2 id="impact-title">Production impact</h2>
-      </div>
-      <div class="metrics">
-        <article class="metric">
-          <p class="eyebrow">Pipeline reliability</p>
-          <h3>78% to 98%</h3>
-          <p>On-time SLA delivery after adding Airflow retries and failure alerts to BigQuery ETL.</p>
-          <a href="#express-scripts">Express Scripts</a>
-        </article>
-        <article class="metric">
-          <p class="eyebrow">Batch performance</p>
-          <h3>3× faster</h3>
-          <p>Spark jobs process 500+ GB per day after partition and query-plan tuning.</p>
-          <a href="#express-scripts">Express Scripts</a>
-        </article>
-        <article class="metric">
-          <p class="eyebrow">Migration accuracy</p>
-          <h3>200M+</h3>
-          <p>Records migrated from Sybase to Oracle with every record reconciled.</p>
-          <a href="#grasp">Grasp Technologies</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="work-band" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="projects-title">Selected projects</h2>
-          <a href="https://github.com/shivasaibatharaju-data">GitHub profile</a>
-        </div>
-        <article class="featured">
-          <div class="featured-copy">
-            <p class="eyebrow">Independent project · Public code</p>
-            <h3>AI Health Vault</h3>
-            <p>I built a document pipeline that turns scattered medical PDFs into searchable records, structured summaries, and answers grounded in the uploaded documents.</p>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/shivasaibatharaju-data/ai-health-vault">View source code</a>
-              <a class="button outline" href="https://ai-health-vault.vercel.app">Open live demo</a>
-            </div>
-            <p class="project-note">Try the demo with synthetic records only.</p>
-          </div>
-          <figure class="project-shot">
-            <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard with medical record summaries, recent records, and a health timeline" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-flow">
-            <div>
-              <h4>Ingest &amp; extract</h4>
-              <p>FastAPI validates uploads. PyMuPDF extracts text from text-based PDFs.</p>
-            </div>
-            <div>
-              <h4>Store &amp; retrieve</h4>
-              <p>SQLite by default, with support for PostgreSQL and private S3. Lexical retrieval finds relevant document chunks.</p>
-            </div>
-            <div>
-              <h4>Serve &amp; summarize</h4>
-              <p>Next.js exposes the records and summaries. Retrieved chunks provide context for answers.</p>
-            </div>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/shivasaibatharaju-data/ai-health-vault/blob/main/docs/architecture.md">Architecture documentation</a>
-            <a href="https://github.com/shivasaibatharaju-data/ai-health-vault#local-setup">Local setup</a>
-          </div>
-        </article>
-
-        <article class="supporting-project">
-          <div>
-            <p class="eyebrow">Indiana Tech · Graduate project</p>
-            <h3>MindSpace Data Platform</h3>
-          </div>
-          <div>
-            <p>I led data engineering for a micro-certification platform. I built Firebase-to-ClickHouse event pipelines and used Grafana and Prometheus to monitor them and flag anomalies.</p>
-            <ul class="tags" aria-label="MindSpace technologies"><li>Firebase</li><li>ClickHouse</li><li>Grafana</li><li>Prometheus</li></ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="experience wrap" id="experience" aria-labelledby="experience-title">
-      <div class="section-head">
-        <h2 id="experience-title">Experience</h2>
-        <a href="assets/ShivaSai_Batharaju_Resume.pdf">Full résumé (PDF)</a>
-      </div>
-      <article class="role" id="express-scripts">
-        <div class="role-title">
-          <p class="eyebrow"><time datetime="2024-01">Jan 2024</time> – Present</p>
-          <h3>Express Scripts</h3>
-          <p>Data Engineer · The Cigna Group</p>
-        </div>
-        <ul class="role-details">
-          <li>Built Python and Airflow pipelines on Cloud Composer to load BigQuery. Retries and failure alerts helped cut manual ETL work by 40%.</li>
-          <li>Modeled healthcare analytics in Snowflake using fact and dimension tables. Built dbt incremental models, Type 2 history with snapshots, and uniqueness, null, and relationship tests.</li>
-          <li>Tuned Spark jobs with partitioning and Spark SQL query plans, and built streaming feedback pipelines with Apache Beam and Dataflow.</li>
-        </ul>
-      </article>
-      <article class="role" id="grasp">
-        <div class="role-title">
-          <p class="eyebrow"><time datetime="2021-03">Mar 2021</time> – <time datetime="2022-11">Nov 2022</time></p>
-          <h3>Grasp Technologies</h3>
-          <p>Data Engineer · India</p>
-        </div>
-        <ul class="role-details">
-          <li>Built bronze, silver, and gold layers in Databricks using PySpark and Delta Lake MERGE for incremental upserts.</li>
-          <li>Consolidated eight sources into a single data lake for 100+ analysts and cut multi-terabyte text processing from eight hours to under three.</li>
-          <li>Mapped, transformed, and reconciled the records for a 200M+ record Sybase-to-Oracle migration.</li>
-        </ul>
-      </article>
-      <div class="credentials">
-        <div><p class="eyebrow">Education</p><p><strong>M.S. in Information Systems</strong><br>Indiana Tech · 2025</p></div>
-        <div><p class="eyebrow">Certification earned</p><p><strong>Microsoft Azure Data Engineer Associate</strong><br>DP-203</p></div>
-      </div>
-    </section>
-
-    <section class="tools-band" id="tools" aria-labelledby="tools-title">
-      <div class="wrap tools-grid">
-        <h2 id="tools-title">Technical toolkit</h2>
-        <dl>
-          <div><dt>Ingest &amp; process</dt><dd>Python, SQL, Scala, Spark, Pub/Sub, Dataflow, Apache Beam</dd></div>
-          <div><dt>Model &amp; serve</dt><dd>Snowflake, BigQuery, Databricks, Delta Lake, dbt</dd></div>
-          <div><dt>Orchestrate &amp; operate</dt><dd>Airflow, Cloud Composer, Databricks Workflows, Docker, Kubernetes</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+  <main class="wrap" id="main">
+    <section class="intro" id="home" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">Open to data engineering roles</p>
-        <h2 id="contact-title">Get in touch</h2>
-        <a class="contact-email" href="mailto:shivasaibatharaju@gmail.com">shivasaibatharaju@gmail.com</a>
+        <p class="intro-role">Data Engineer <span aria-hidden="true">/</span> Cleveland, Ohio</p>
+        <h1 id="hero-title">Shiva Sai Batharaju</h1>
+        <p class="intro-text">Hi, I’m Shiva. I work on healthcare data at Express Scripts. Some days I’m figuring out why a Spark job takes too long. Other days I’m deciding how to keep a history of changes in a Snowflake table.</p>
+        <ul class="links intro-links">
+          <li><a href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a></li>
+          <li><a href="mailto:shivasaibatharaju@gmail.com">Email me</a></li>
+          <li><a href="https://github.com/shivasaibatharaju-data">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a></li>
+        </ul>
       </div>
-      <div class="actions">
-        <a class="button primary" href="mailto:shivasaibatharaju@gmail.com?subject=Data%20Engineer%20role">Email Shiva</a>
-        <a class="button light-outline" href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a>
-        <a class="button light-outline" href="https://github.com/shivasaibatharaju-data">GitHub</a>
+      <aside class="intro-note" aria-label="Current role and availability">
+        <p class="meta">Currently</p>
+        <p><strong>Express Scripts</strong><br><span>The Cigna Group</span></p>
+        <p>Open to data engineering roles.</p>
+      </aside>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Work</h2>
+      <div id="results">
+        <article class="entry" id="express-scripts">
+          <div class="entry-context">
+            <p><strong>Express Scripts</strong></p>
+            <p>Data Engineer</p>
+            <p class="entry-date"><time datetime="2024-01">Jan 2024</time> – Present</p>
+          </div>
+          <div class="entry-body">
+            <h3>Getting healthcare data in on time</h3>
+            <p>I built Airflow jobs that load healthcare data into BigQuery. Adding retries and failure alerts helped bring on-time delivery from <strong>78% to 98%</strong> and cut manual ETL work by <strong>40%</strong>.</p>
+            <p>I also tuned partitioning and query plans for Spark jobs that process <strong>500+ GB a day</strong>. They ran <strong>3× faster</strong> than the Hive and Teradata queries they replaced.</p>
+            <details>
+              <summary>More on modeling and streaming</summary>
+              <p>In Snowflake, I turned raw files into fact and dimension tables. I used dbt incremental models for new and changed rows, snapshots to keep a history, and tests for uniqueness, nulls, and relationships. For a separate feedback pipeline, I used Apache Beam and Dataflow to stream web and social feedback into BigQuery for near-real-time dashboards.</p>
+            </details>
+          </div>
+        </article>
+        <article class="entry" id="grasp">
+          <div class="entry-context">
+            <p><strong>Grasp Technologies</strong></p>
+            <p>Data Engineer</p>
+            <p class="entry-date"><time datetime="2021-03">Mar 2021</time> – <time datetime="2022-11">Nov 2022</time></p>
+          </div>
+          <div class="entry-body">
+            <h3>Moving 200 million records</h3>
+            <p>I mapped and transformed <strong>200M+ records</strong> for a Sybase-to-Oracle migration and reconciled every record after the move. I also brought eight sources into a single data lake used by more than 100 analysts.</p>
+            <details>
+              <summary>More on the lakehouse work</summary>
+              <p>I used PySpark and Delta Lake to build the bronze, silver, and gold layers in Databricks. I used Delta Lake MERGE for incremental updates and Databricks Workflows to schedule the jobs. In a separate Spark and Scala job, I cut multi-terabyte text processing from eight hours to under three.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <article class="entry" id="health-vault">
+        <div class="entry-context">
+          <p><strong>Personal project</strong></p>
+          <ul class="links entry-links">
+            <li><a href="https://github.com/shivasaibatharaju-data/ai-health-vault">Source code</a></li>
+            <li><a href="https://ai-health-vault.vercel.app/dashboard">Live demo</a></li>
+          </ul>
+        </div>
+        <div class="entry-body">
+          <h3>AI Health Vault</h3>
+          <p>Medical records often end up scattered across portals and PDFs. I built a small app to see what it would take to put those files in one place, search them, and ask questions about them.</p>
+          <figure class="project-shot">
+            <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard showing recent records, summaries, and a timeline" loading="lazy" decoding="async">
+            <figcaption>The dashboard with sample records. Use synthetic documents if you try the demo.</figcaption>
+          </figure>
+          <p>The pipeline starts with FastAPI validating the upload and PyMuPDF pulling out the text. For questions, the app searches chunks of that text and passes the best matches to the model. I used SQLite for local setup, with configuration for PostgreSQL and S3.</p>
+          <p>It works with PDFs that already contain text. Scanned pages would need an OCR step.</p>
+          <ul class="links">
+            <li><a href="https://github.com/shivasaibatharaju-data/ai-health-vault/blob/main/docs/architecture.md">Architecture notes</a></li>
+            <li><a href="https://github.com/shivasaibatharaju-data/ai-health-vault#local-setup">Run it locally</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-context">
+          <p><strong>Indiana Tech</strong></p>
+          <p>Graduate project · 2025</p>
+        </div>
+        <div class="entry-body">
+          <h3>MindSpace Data Platform</h3>
+          <p>I led the data engineering work for a platform that let students take short courses, track their progress, and earn certificates. I piped events from Firebase to ClickHouse and used Grafana and Prometheus to monitor the pipeline and alert on anomalies.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section background" id="tools" aria-labelledby="background-title">
+      <h2 id="background-title">Background</h2>
+      <dl>
+        <div><dt>Tools I work with</dt><dd>Python, SQL, Scala, Airflow, Spark, Snowflake, dbt, BigQuery, and Databricks</dd></div>
+        <div><dt>Education</dt><dd>M.S. in Information Systems, Indiana Tech, 2025</dd></div>
+        <div><dt>Certification earned</dt><dd>Microsoft Azure Data Engineer Associate (DP-203)</dd></div>
+      </dl>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <div>
+        <p>Email me at <a class="email" href="mailto:shivasaibatharaju@gmail.com">shivasaibatharaju@gmail.com</a>.</p>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a></li>
+          <li><a href="https://github.com/shivasaibatharaju-data">GitHub</a></li>
+          <li><a href="assets/ShivaSai_Batharaju_Resume.pdf">Résumé (PDF)</a></li>
+        </ul>
       </div>
     </section>
   </main>
+
   <footer class="wrap footer">
-    <span>Shiva Sai Batharaju · Cleveland, Ohio</span>
-    <a href="#home">Back to top</a>
+    <span>Shiva Sai Batharaju</span>
+    <a href="#top">Back to top</a>
   </footer>
 </body>
 </html>
