@@ -39,7 +39,11 @@ scheduleNavigation();
 const portrait = document.querySelector(".avatar");
 const mouthLayer = document.querySelector(".avatar-mouth");
 const mouthContext = mouthLayer.getContext("2d");
-const mouthPatch = { left: 340, top: 207, width: 112, height: 68 };
+const mouthPatch = { left: 340, top: 207, width: 112, height: 68, center: 52, radius: 33, baseline: 22.2, slope: -.19, scale: 1 };
+const pointingPortrait = document.querySelector(".guide-presenter img");
+const pointingMouth = document.querySelector(".guide-mouth");
+const pointingContext = pointingMouth.getContext("2d");
+const pointingPatch = { left: 390, top: 105, width: 63, height: 42, center: 33, radius: 19, baseline: 12.4, slope: -.12, scale: .59 };
 const avatar = new AvatarMotion(portrait.closest(".avatar-rig"), portrait, mouthLayer);
 
 // Opening in portrait pixels and relative width for each SAPI mouth cue.
@@ -57,17 +61,18 @@ function resetMouth() {
   jawOpening = 0;
   mouthWidth = 1;
   mouthContext?.clearRect(0, 0, mouthPatch.width, mouthPatch.height);
+  pointingContext?.clearRect(0, 0, pointingPatch.width, pointingPatch.height);
 }
 
-function drawMouth() {
-  const ctx = mouthContext;
-  const { left, top, width, height } = mouthPatch;
+function drawMouth(picture, ctx, patch) {
+  if (!ctx || !picture.naturalWidth) return;
+  const { left, top, width, height, center, baseline, slope, scale } = patch;
   ctx.clearRect(0, 0, width, height);
-  if (jawOpening < .5) return;
+  const opening = jawOpening * scale;
+  if (opening < .5) return;
 
-  ctx.drawImage(portrait, left, top, width, height, 0, 0, width, height);
-  const center = 52;
-  const radius = 33 * mouthWidth;
+  ctx.drawImage(picture, left, top, width, height, 0, 0, width, height);
+  const radius = patch.radius * mouthWidth;
   const first = Math.ceil(center - radius);
   const last = Math.floor(center + radius);
   const outline = [];
@@ -76,10 +81,10 @@ function drawMouth() {
   for (let x = first; x <= last; x++) {
     const distance = (x - center) / radius;
     const curve = Math.max(0, 1 - distance * distance);
-    const upper = 22.2 - (x - center) * .19 + 1.3 * curve;
-    const gap = jawOpening * curve * curve;
+    const upper = baseline + (x - center) * slope + 1.3 * scale * curve;
+    const gap = opening * curve * curve;
     const lower = upper + gap;
-    ctx.drawImage(portrait, left + x, top + upper, 1, height - upper,
+    ctx.drawImage(picture, left + x, top + upper, 1, height - upper,
       x, lower, 1, height - lower);
     outline.push([x, upper, lower]);
   }
@@ -88,7 +93,7 @@ function drawMouth() {
   for (const [x, upper] of outline) ctx.lineTo(x, upper);
   for (let i = outline.length - 1; i >= 0; i--) ctx.lineTo(outline[i][0], outline[i][2]);
   ctx.closePath();
-  const interior = ctx.createLinearGradient(0, 18, 0, 43);
+  const interior = ctx.createLinearGradient(0, baseline - 4 * scale, 0, baseline + 21 * scale);
   interior.addColorStop(0, "#2c1419");
   interior.addColorStop(1, "#7a3e47");
   ctx.fillStyle = interior;
@@ -99,10 +104,10 @@ function drawMouth() {
     ctx.clip();
     ctx.strokeStyle = "#e2bdab";
     ctx.lineCap = "round";
-    ctx.lineWidth = Math.min(3.6, jawOpening * .27);
+    ctx.lineWidth = Math.min(3.6 * scale, opening * .27);
     ctx.beginPath();
-    ctx.moveTo(center - radius * .65, 27);
-    ctx.quadraticCurveTo(center, 26, center + radius * .68, 20);
+    ctx.moveTo(center - radius * .65, baseline + 4.8 * scale);
+    ctx.quadraticCurveTo(center, baseline + 3.8 * scale, center + radius * .68, baseline - 2.2 * scale);
     ctx.stroke();
     ctx.restore();
   }
@@ -122,14 +127,15 @@ const followButton = hero.querySelector(".follow-avatar");
 const guide = document.querySelector(".guided-tour");
 const stopFollowingButton = guide.querySelector(".stop-following");
 const avatarRig = portrait.closest(".avatar-rig");
-const avatarHome = avatarRig.parentElement;
-const speakerDock = guide.querySelector(".guide-speaker");
 const captionDock = guide.querySelector(".guide-caption");
 const tourHome = tour.parentElement;
 const narration = document.querySelector("#tour-audio");
 const tourError = hero.querySelector(".tour-error");
 const noticeHome = tourError.parentElement;
 const tourStatus = document.querySelector("#tour-status");
+const queueNote = tour.querySelector(".tour-queue");
+const figure = guide.querySelector(".guide-figure");
+const walker = guide.querySelector(".guide-walker");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const narrationPath = "assets/narration/";
 const mutePreference = "portfolio-tour-muted";
@@ -139,7 +145,9 @@ let openingAutoplay = opensAtHero && !visitorMutedVoice();
 let followAfterIntro = openingAutoplay;
 let following = false;
 let walking = false;
-let walkTimer;
+let walkFrame = 0;
+let activeHeading;
+let queuedStop = null;
 let cueSheet = {};
 let tourIndex = 0;
 let tourVisible = false;
@@ -176,20 +184,19 @@ function saveMutePreference(muted) {
 }
 
 function updateMouth() {
-  if (mouthContext && portrait.naturalWidth) {
-    const cues = cueSheet[loadedChapter] ?? [];
-    const time = narration.currentTime * 1000 + 18;
-    const cue = cues.findLast(([at]) => at <= time);
-    const [opening, width] = mouthPoses[cue?.[1] ?? 0];
-    jawOpening += (opening - jawOpening) * .48;
-    mouthWidth += (width - mouthWidth) * .48;
-    drawMouth();
-  }
+  const cues = cueSheet[loadedChapter] ?? [];
+  const time = narration.currentTime * 1000 + 18;
+  const cue = cues.findLast(([at]) => at <= time);
+  const [opening, width] = mouthPoses[cue?.[1] ?? 0];
+  jawOpening += (opening - jawOpening) * .48;
+  mouthWidth += (width - mouthWidth) * .48;
+  if (activeHeading) drawMouth(pointingPortrait, pointingContext, pointingPatch);
+  else drawMouth(portrait, mouthContext, mouthPatch);
 }
 
 function scheduleAvatar() {
-  const visible = avatarVisible && !document.hidden;
-  const move = visible && !reducedMotion.matches;
+  const visible = (avatarVisible || activeHeading) && !document.hidden;
+  const move = avatarVisible && !activeHeading && !document.hidden && !reducedMotion.matches;
   if (!move) avatar.stop();
   if (!visible || (!move && !speaking)) {
     cancelAnimationFrame(avatarFrame);
@@ -238,6 +245,7 @@ function startNarration() {
     if (error.name === "AbortError" || !voiceEnabled || loadedChapter !== chapter) return;
     setVoice(false);
     followAfterIntro = false;
+    queuedStop = null;
     if (tourIndex === tourPanels.length - 1) {
       tourPlaying = false;
       tourFinished = true;
@@ -267,7 +275,7 @@ function scheduleTour() {
   }
 }
 
-// Move the existing caption card and talking portrait together. The audio stays mounted.
+// Keep using the same audio element and caption card throughout the tour.
 function startFollowing() {
   following = true;
   followAfterIntro = false;
@@ -278,15 +286,22 @@ function startFollowing() {
   followButton.textContent = "Stop following";
 }
 
+function clearWalk() {
+  cancelAnimationFrame(walkFrame);
+  walkFrame = 0;
+  walking = false;
+  activeHeading?.classList.remove("guide-highlight");
+  activeHeading = null;
+  guide.classList.remove("is-walking", "is-pointing");
+}
+
 function stopFollowing() {
   followAfterIntro = false;
   following = false;
   document.body.classList.remove("is-following");
-  walking = false;
   tourPlaying = false;
-  clearTimeout(walkTimer);
-  guide.classList.remove("is-walking");
-  avatarHome.append(avatarRig);
+  queuedStop = null;
+  clearWalk();
   tourHome.append(tour);
   noticeHome.append(tourError);
   guide.hidden = true;
@@ -294,36 +309,97 @@ function stopFollowing() {
   syncTourControls();
 }
 
+function alignToSection(destination) {
+  const margin = parseFloat(getComputedStyle(destination).scrollMarginTop) || 0;
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const top = destination.getBoundingClientRect().top + window.scrollY - margin - padding;
+  return Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
+}
+
+function pointingPosition(heading, scrollDelta) {
+  const size = figure.offsetWidth;
+  const x = document.documentElement.clientWidth - size - 14;
+  const dock = guide.getBoundingClientRect();
+  const range = document.createRange();
+  range.selectNodeContents(heading);
+  const label = range.getBoundingClientRect();
+  const y = Math.max(header.getBoundingClientRect().bottom + 4, label.top + label.height / 2 - scrollDelta - size * .28);
+  if (label.right + 9 < x + size * .19 && y + size < dock.top) return { x, y };
+  return { x: dock.right - size - 12, y: dock.top - size };
+}
+
+function placeGuide(x, y) {
+  guide.style.setProperty("--guide-x", `${x}px`);
+  guide.style.setProperty("--guide-y", `${y}px`);
+}
+
 function walkToStop() {
-  clearTimeout(walkTimer);
-  walking = false;
-  guide.classList.remove("is-walking");
-  const destination = document.querySelector(tourPanels[tourIndex].dataset.stop);
-  const atIntroduction = destination === hero && window.scrollY < 64;
-  (destination === hero ? avatarHome : speakerDock).append(avatarRig);
-  if (atIntroduction) return;
-  destination.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
-  if (reducedMotion.matches) return;
-  walking = true;
-  void guide.offsetWidth;
-  guide.classList.add("is-walking");
-  walkTimer = setTimeout(() => {
+  const origin = figure.getBoundingClientRect();
+  clearWalk();
+  const panel = tourPanels[tourIndex];
+  const destination = document.querySelector(panel.dataset.stop);
+  if (destination === hero && window.scrollY < 64) return;
+  const heading = (panel.dataset.point && document.querySelector(panel.dataset.point))
+    || destination.querySelector("h1, h2, h3");
+  const from = window.scrollY;
+  const to = alignToSection(destination);
+  const delta = to - from;
+  const goal = pointingPosition(heading, delta);
+  const arrive = () => {
     walking = false;
     guide.classList.remove("is-walking");
-    scheduleTour();
-  }, 1150);
+    if (destination !== hero) {
+      placeGuide(goal.x, goal.y);
+      activeHeading = heading;
+      activeHeading.classList.add("guide-highlight");
+      guide.classList.add("is-pointing");
+    }
+    syncTourControls();
+  };
+  if (reducedMotion.matches) {
+    window.scrollTo({ top: to, behavior: "instant" });
+    arrive();
+    return;
+  }
+
+  walking = true;
+  placeGuide(origin.x, origin.y);
+  guide.classList.add("is-walking");
+  const duration = 1150 + Math.min(690, Math.abs(delta) * .28);
+  const start = performance.now();
+  let lastX = origin.x;
+  function move(now) {
+    const progress = reducedMotion.matches ? 1 : Math.min((now - start) / duration, 1);
+    const travel = progress * progress * (3 - 2 * progress);
+    const sweep = Math.min(85, window.innerWidth * .17) * Math.sin(travel * Math.PI);
+    const x = Math.max(5, origin.x + (goal.x - origin.x) * travel - sweep);
+    window.scrollTo({ top: from + delta * travel, behavior: "instant" });
+    placeGuide(x, origin.y + (goal.y - origin.y) * travel);
+    if (Math.abs(x - lastX) > .2) walker.style.transform = x < lastX ? "scaleX(-1)" : "";
+    lastX = x;
+    if (progress < 1) {
+      walkFrame = requestAnimationFrame(move);
+    } else {
+      walkFrame = 0;
+      arrive();
+    }
+  }
+  walkFrame = requestAnimationFrame(move);
 }
 
 function syncTourControls() {
   tourCount.textContent = `${tourIndex + 1} / ${tourPanels.length}`;
-  previousTour.disabled = tourIndex === 0;
-  nextTour.disabled = tourIndex === tourPanels.length - 1;
+  previousTour.disabled = walking || tourIndex === 0;
+  nextTour.disabled = walking || tourIndex === tourPanels.length - 1;
+  queueNote.hidden = queuedStop === null;
+  queueNote.textContent = queuedStop === null ? "" : "The guide will move after this explanation.";
   toggleTour.textContent = tourPlaying ? "Pause tour" : tourFinished ? "Replay tour" : "Play tour";
   scheduleTour();
 }
 
 function showTourPanel(index, announce = false) {
   narration.pause();
+  queuedStop = null;
   tourPanels[tourIndex].hidden = true;
   tourIndex = index;
   tourPanels[index].hidden = false;
@@ -337,9 +413,18 @@ function showTourPanel(index, announce = false) {
 }
 
 function stepTour(offset) {
+  if (walking) return;
+  const destination = tourIndex + offset;
+  const currentClip = loadedChapter === tourPanels[tourIndex].dataset.narration;
+  if (voiceEnabled && currentClip && !narration.ended && (tourPlaying || narration.currentTime > 0)) {
+    queuedStop = destination;
+    tourStatus.textContent = "The guide will move after this explanation.";
+    syncTourControls();
+    return;
+  }
   followAfterIntro = false;
   tourPlaying = voiceEnabled || following;
-  showTourPanel(tourIndex + offset, true);
+  showTourPanel(destination, true);
 }
 
 previousTour.addEventListener("click", () => stepTour(-1));
@@ -378,6 +463,7 @@ for (const button of voiceToggles) button.addEventListener("click", () => {
     if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
   } else {
     followAfterIntro = false;
+    queuedStop = null;
     narration.pause();
     stopSpeechAnimation();
     if (tourIndex === tourPanels.length - 1) {
@@ -398,9 +484,10 @@ narration.addEventListener("waiting", stopSpeechAnimation);
 narration.addEventListener("ended", () => {
   stopSpeechAnimation();
   if (!voiceEnabled || !tourPlaying) return;
-  if (tourIndex + 1 < tourPanels.length) {
+  const nextStop = queuedStop ?? tourIndex + 1;
+  if (nextStop < tourPanels.length) {
     if (tourIndex === 0 && followAfterIntro) startFollowing();
-    showTourPanel(tourIndex + 1);
+    showTourPanel(nextStop);
   } else {
     tourPlaying = false;
     tourFinished = true;
@@ -416,6 +503,11 @@ function stopForManualScroll(event) {
 }
 window.addEventListener("wheel", stopForManualScroll, { passive: true });
 window.addEventListener("touchmove", stopForManualScroll, { passive: true });
+window.addEventListener("resize", () => {
+  if (!activeHeading || walking) return;
+  const point = pointingPosition(activeHeading, 0);
+  placeGuide(point.x, point.y);
+}, { passive: true });
 document.addEventListener("click", event => {
   if (!event.target.closest("a[href^='#']")) return;
   followAfterIntro = false;

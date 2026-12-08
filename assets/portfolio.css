@@ -93,15 +93,21 @@ nav .nav-contact { padding-inline: .82rem; min-height: 38px; border: 1px solid #
 .tour-controls button[data-tour="toggle"] { border-color: #8375aa; color: var(--lilac); }
 .tour-controls button:hover:not(:disabled) { background: #373257; }
 .tour-controls button:disabled { color: #a29ab7; cursor: default; }
+.tour-queue { margin-top: 4px; color: var(--peach); font-size: .82rem; }
 /* Leave room to scroll the final stop above the fixed captions. */
 .is-following { padding-bottom: min(58vh, 370px); }
 .guided-tour { position: fixed; z-index: 8; right: 18px; bottom: max(12px, env(safe-area-inset-bottom)); width: min(440px, calc(100vw - 36px)); }
-.guide-figure { position: absolute; right: 13px; bottom: 100%; width: 116px; height: 130px; pointer-events: none; }
-.guide-speaker, .guide-walker { position: absolute; inset: auto 0 0; }
-.guide-speaker .avatar-rig { margin: 0; }
-.guide-walker { display: none; width: 130px; height: 130px; background: url("avatar-walk.webp") 0 0 / 200% 200% no-repeat; filter: drop-shadow(0 7px 10px #0807168c); }
-.guided-tour.is-walking .guide-speaker { visibility: hidden; }
+.guide-figure { position: absolute; right: 13px; bottom: 100%; width: 142px; height: 142px; pointer-events: none; }
+.guided-tour:is(.is-walking, .is-pointing) .guide-figure { position: fixed; inset: var(--guide-y) auto auto var(--guide-x); }
+.guide-walker, .guide-presenter { position: absolute; inset: 0; display: none; filter: drop-shadow(0 7px 10px #0807168c); }
+.guide-walker { background: url("avatar-walk.webp") 0 0 / 200% 200% no-repeat; }
+.guide-presenter img { display: block; width: 100%; height: auto; }
+/* The overlay follows the mouth in the full-body pointing image. */
+.guide-mouth { position: absolute; left: 50.78125%; top: 13.671875%; width: 8.203125%; height: 5.46875%; }
 .guided-tour.is-walking .guide-walker { display: block; }
+.guided-tour.is-pointing .guide-presenter { display: block; }
+.guide-highlight { color: var(--peach); text-decoration: underline; text-decoration-color: #c9a9ff; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.role-context .guide-highlight { color: var(--peach); }
 .guide-actions { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; background: #20213c; border: 1px solid #7c70a7; border-bottom: 0; border-radius: 11px 11px 0 0; }
 .guide-actions .button { min-height: 35px; padding: 5px 8px; font-size: .82rem; }
 .guided-tour .tour-error { padding: 3px 12px; margin: 0; background: #20213c; }
@@ -112,12 +118,10 @@ nav .nav-contact { padding-inline: .82rem; min-height: 38px; border: 1px solid #
 .guided-tour .tour-copy p { font-size: .84rem; }
 .guided-tour .tour-visual { min-height: 54px; }
 @media (prefers-reduced-motion: no-preference) {
-  .guided-tour.is-walking .guide-walker { animation: guide-crossing 1.15s ease-in-out both, guide-steps .57s step-end infinite; }
+  .guided-tour.is-walking .guide-walker { animation: guide-steps .7s step-end infinite; }
+  .guided-tour.is-pointing .guide-presenter { animation: point-on-arrival .28s ease-out both; }
 }
-@keyframes guide-crossing {
-  from { transform: translateX(clamp(-400px, -53vw, -145px)); }
-  to { transform: translateX(0); }
-}
+@keyframes point-on-arrival { from { transform: translateX(5px); opacity: .7; } to { transform: translateX(0); opacity: 1; } }
 @keyframes guide-steps {
   0% { background-position: 0% 0%; }
   25% { background-position: 100% 0%; }
@@ -126,7 +130,8 @@ nav .nav-contact { padding-inline: .82rem; min-height: 38px; border: 1px solid #
 }
 @media (max-width: 510px) {
   .guided-tour { right: 8px; width: calc(100vw - 16px); }
-  .guide-figure, .guide-walker { width: 82px; height: 82px; }
+  .guide-figure { width: 94px; height: 94px; }
+  .guide-presenter { mask-image: linear-gradient(#000 46%, transparent 63%); }
   .guided-tour .tour-panel { grid-template-columns: minmax(72px, .32fr) minmax(0, 1fr); }
 }
 

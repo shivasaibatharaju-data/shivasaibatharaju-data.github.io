@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=12">
+  <link rel="stylesheet" href="assets/portfolio.css?v=13">
   <script src="assets/avatar-motion.js?v=1" defer></script>
-  <script src="assets/portfolio.js?v=9" defer></script>
+  <script src="assets/portfolio.js?v=10" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -85,7 +85,7 @@
                 <a href="#about">Read my backstory</a>
               </div>
             </div>
-            <div class="tour-panel" data-narration="production" data-stop="#express-scripts" hidden>
+            <div class="tour-panel" data-narration="production" data-stop="#express-scripts" data-point="#express-scripts .role-context strong" hidden>
               <div class="tour-visual"><span class="tour-value">78% <small>to</small> 98%</span><span class="tour-visual-label">On-time delivery</span></div>
               <div class="tour-copy">
                 <h3>Experience</h3>
@@ -133,6 +133,7 @@
                 <a href="#contact">Get in touch</a>
               </div>
             </div>
+            <p class="tour-queue" hidden></p>
             <span class="sr-only" role="status" id="tour-status"></span>
           </section>
           </div>
@@ -368,7 +369,10 @@
   <aside class="guided-tour" aria-label="Walking portfolio tour" hidden>
     <div class="guide-figure">
       <div class="guide-walker" aria-hidden="true"></div>
-      <div class="guide-speaker"></div>
+      <div class="guide-presenter" aria-hidden="true">
+        <img src="assets/avatar-point.webp" width="768" height="768" alt="">
+        <canvas class="guide-mouth" width="63" height="42"></canvas>
+      </div>
     </div>
     <div class="guide-actions">
       <button class="button secondary voice-toggle" type="button" aria-label="Avatar voice" aria-pressed="false">Turn voice on</button>
