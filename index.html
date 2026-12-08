@@ -10,12 +10,13 @@
   <meta property="og:title" content="Shiva Sai Batharaju | Data Engineer">
   <meta property="og:description" content="Healthcare data work, lessons from production pipelines, and projects with public code.">
   <meta property="og:url" content="https://shivasaibatharaju-data.github.io/">
-  <meta name="theme-color" content="#fbfaf7">
+  <meta name="theme-color" content="#fbf7ef">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23fbfaf7'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='48' text-anchor='middle' fill='%23933124'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=2">
+  <link rel="stylesheet" href="assets/portfolio.css?v=3">
+  <script src="assets/portfolio.js?v=1" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -29,31 +30,37 @@
         <a class="resume" href="assets/ShivaSai_Batharaju_Resume.pdf" aria-label="Open résumé PDF">Résumé</a>
       </nav>
     </div>
+    <span class="reading-progress" aria-hidden="true"></span>
   </header>
 
   <main class="wrap" id="main">
     <section class="intro" id="home" aria-labelledby="hero-title">
-      <div>
-        <p class="intro-role">Data Engineer <span aria-hidden="true">/</span> Cleveland, Ohio</p>
-        <h1 id="hero-title">Shiva Sai Batharaju</h1>
+      <div class="intro-copy">
+        <p class="intro-role">Data Engineer <span aria-hidden="true">·</span> Cleveland, Ohio</p>
+        <h1 id="hero-title">Shiva Sai <em>Batharaju</em></h1>
         <p class="intro-text">Hi, I’m Shiva. I work on healthcare data at Express Scripts. Some days I’m figuring out why a Spark job takes too long. Other days I’m deciding how to keep a history of changes in a Snowflake table.</p>
         <ul class="links intro-links">
-          <li><a href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a></li>
+          <li><a class="button primary-button" href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a></li>
           <li><a href="mailto:shivasaibatharaju@gmail.com">Email me</a></li>
           <li><a href="https://github.com/shivasaibatharaju-data">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a></li>
         </ul>
+        <p class="availability"><span aria-hidden="true"></span>Open to data engineering roles</p>
       </div>
-      <aside class="intro-note" aria-label="Current role and availability">
-        <p class="meta">Currently</p>
-        <p><strong>Express Scripts</strong><br><span>The Cigna Group</span></p>
-        <p>Open to data engineering roles.</p>
-      </aside>
+      <figure class="postcard">
+        <div class="postcard-photo">
+          <img src="assets/cleveland.jpg" width="1280" height="852" alt="The Cleveland skyline across Lake Erie, with tree-lined parkland along the shore" fetchpriority="high">
+        </div>
+        <figcaption>
+          <span class="postcard-place">Cleveland, Ohio</span>
+          <span class="postcard-credit"><a href="https://commons.wikimedia.org/wiki/File:Cleveland_skyline_from_Edgewater_Park,_May_2025.jpg">Photo by Eric Drost</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Work</h2>
-      <div id="results">
+      <div class="work-list" id="results">
         <article class="entry" id="express-scripts">
           <div class="entry-context">
             <p><strong>Express Scripts</strong></p>
@@ -102,7 +109,10 @@
           <h3>AI Health Vault</h3>
           <p>Medical records often end up scattered across portals and PDFs. I built a small app to see what it would take to put those files in one place, search them, and ask questions about them.</p>
           <figure class="project-shot">
-            <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard showing recent records, summaries, and a timeline" loading="lazy" decoding="async">
+            <a class="project-preview" id="open-preview" href="assets/ai-health-vault.png" aria-label="Enlarge the AI Health Vault dashboard screenshot">
+              <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard showing recent records, summaries, and a timeline" loading="lazy" decoding="async">
+              <span class="preview-label" aria-hidden="true">Enlarge screenshot</span>
+            </a>
             <figcaption>The dashboard with sample records. Use synthetic documents if you try the demo.</figcaption>
           </figure>
           <p>The pipeline starts with FastAPI validating the upload and PyMuPDF pulling out the text. For questions, the app searches chunks of that text and passes the best matches to the model. I used SQLite for local setup, with configuration for PostgreSQL and S3.</p>
@@ -138,7 +148,7 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Get in touch</h2>
       <div>
-        <p>Email me at <a class="email" href="mailto:shivasaibatharaju@gmail.com">shivasaibatharaju@gmail.com</a>.</p>
+        <p><a class="email" href="mailto:shivasaibatharaju@gmail.com">shivasaibatharaju@gmail.com</a></p>
         <ul class="links">
           <li><a href="https://www.linkedin.com/in/shiva-saii">LinkedIn</a></li>
           <li><a href="https://github.com/shivasaibatharaju-data">GitHub</a></li>
@@ -152,5 +162,13 @@
     <span>Shiva Sai Batharaju</span>
     <a href="#top">Back to top</a>
   </footer>
+  <dialog class="image-dialog" id="image-preview" aria-labelledby="preview-title" closedby="any">
+    <div class="dialog-top">
+      <h2 id="preview-title">AI Health Vault dashboard</h2>
+      <form method="dialog"><button class="button" autofocus>Close</button></form>
+    </div>
+    <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard showing recent records, summaries, and a timeline" loading="lazy">
+    <a class="full-image" href="assets/ai-health-vault.png">Open full-size image</a>
+  </dialog>
 </body>
 </html>
