@@ -10,19 +10,19 @@
   <meta property="og:title" content="Shiva Sai Batharaju | Data Engineer">
   <meta property="og:description" content="Healthcare data work, lessons from production pipelines, and projects with public code.">
   <meta property="og:url" content="https://shivasaibatharaju-data.github.io/">
-  <meta name="theme-color" content="#152822">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23fbfaf7'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='48' text-anchor='middle' fill='%23933124'%3ES%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232a20d2'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='900' font-size='40' text-anchor='middle' fill='%23f4ff54'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=4">
-  <script src="assets/portfolio.js?v=1" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/portfolio.css?v=5">
+  <script src="assets/portfolio.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="Shiva Sai Batharaju, home">Shiva Sai Batharaju<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href="#top">Shiva Sai Batharaju</a>
       <nav aria-label="Main navigation">
         <a href="#experience">Work</a>
         <a href="#projects">Projects</a>
@@ -34,34 +34,52 @@
   </header>
 
   <main id="main">
-    <section class="hero-band" id="home" aria-labelledby="hero-title">
-      <div class="wrap intro">
+    <section class="wrap intro" id="home" aria-labelledby="hero-title">
         <div class="intro-copy">
           <p class="intro-role">Data Engineer at Express Scripts</p>
-          <h1 id="hero-title">Shiva Sai <em>Batharaju</em></h1>
-          <p class="intro-text">Hi, I’m Shiva. I build data pipelines for healthcare analytics. I also work on the messy parts, like figuring out why a job ran late or catching a change in the source before it affects someone’s report.</p>
+          <h1 id="hero-title">Shiva Sai <span>Batharaju</span></h1>
+          <p class="intro-text">I build healthcare data pipelines. My work is getting data to analysts on time, spotting changes in the source, and making it easier to see what went wrong when a job fails.</p>
           <ul class="links intro-links">
             <li><a class="button primary-button" href="#experience">Explore my work</a></li>
             <li><a class="button resume-button" href="assets/ShivaSai_Batharaju_Resume.pdf" download>Download résumé</a></li>
           </ul>
         </div>
 
-        <a class="hero-project" href="#health-vault" aria-labelledby="hero-project-title hero-project-action">
-          <div class="hero-project-copy">
-            <p class="hero-project-label">A project I built</p>
-            <h2 id="hero-project-title">AI Health Vault</h2>
-            <p>I wanted a way to find answers across a stack of medical PDFs.</p>
+        <section class="showcase" aria-labelledby="showcase-title">
+          <h2 id="showcase-title">My work in numbers</h2>
+          <div class="result-switch" hidden>
+            <button id="tab-delivery" type="button" aria-controls="result-delivery">Delivery</button>
+            <button id="tab-scale" type="button" aria-controls="result-scale">Scale</button>
+            <button id="tab-migration" type="button" aria-controls="result-migration">Migration</button>
           </div>
-          <div class="hero-project-window">
-            <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="" fetchpriority="high">
-          </div>
-          <p class="hero-project-action" id="hero-project-action">Read the case study</p>
-        </a>
+          <section class="result-panel" id="result-delivery">
+            <h3><span class="result-number">78% <small>to</small> 98%</span> On-time data delivery</h3>
+            <div class="comparison" role="img" aria-label="On-time delivery before, 78 percent. On-time delivery after, 98 percent.">
+              <div class="chart-row" aria-hidden="true"><span>Before</span><span class="track"><span class="bar baseline" style="--bar:78%"></span></span></div>
+              <div class="chart-row" aria-hidden="true"><span>After</span><span class="track"><span class="bar" style="--bar:98%"></span></span></div>
+            </div>
+            <p>I added retries and failure alerts to Airflow jobs feeding BigQuery.</p>
+            <a class="result-link" href="#express-scripts">See my work at Express Scripts</a>
+          </section>
+          <section class="result-panel" id="result-scale">
+            <h3><span class="result-number">3× faster</span> Spark batch jobs</h3>
+            <p class="result-detail">500+ GB processed a day</p>
+            <p>I tuned partitioning and Spark SQL query plans for jobs that replaced Hive and Teradata queries.</p>
+            <a class="result-link" href="#express-scripts">See my work at Express Scripts</a>
+          </section>
+          <section class="result-panel" id="result-migration">
+            <h3><span class="result-number">200M+</span> Records migrated</h3>
+            <p class="result-detail">Sybase to Oracle</p>
+            <p>I mapped and transformed the data, then reconciled every record after the move.</p>
+            <a class="result-link" href="#grasp">See my work at Grasp Technologies</a>
+          </section>
+        </section>
+    </section>
 
-        <div class="hero-result">
-          <p class="result-number">78% <i>to</i> 98%</p>
-          <p>On-time data delivery after I added retries and failure alerts to Airflow jobs at Express Scripts.</p>
-        </div>
+    <section class="approach" aria-labelledby="approach-title">
+      <div class="wrap approach-inner">
+        <h2 id="approach-title">How I work</h2>
+        <p>When a job fails, I want the next person on call to know what went wrong. When a value changes, I want an analyst to be able to see what it was before. That’s the thinking behind the alerts I add and the history I keep in the warehouse.</p>
       </div>
     </section>
 
@@ -117,7 +135,7 @@
         </div>
         <div class="entry-body">
           <h3>AI Health Vault</h3>
-          <p>Medical records often end up scattered across portals and PDFs. I built a small app to see what it would take to put those files in one place, search them, and ask questions about them.</p>
+          <p>I wanted to see if I could answer a simple question across a stack of medical PDFs without opening every file. I built AI Health Vault to put those records in one place, search them, and ask questions grounded in the documents.</p>
           <figure class="project-shot">
             <a class="project-preview" id="open-preview" href="assets/ai-health-vault.png" aria-label="Enlarge the AI Health Vault dashboard screenshot">
               <img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard showing recent records, summaries, and a timeline" loading="lazy" decoding="async">
