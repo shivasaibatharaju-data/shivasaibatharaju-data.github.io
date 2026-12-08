@@ -152,6 +152,7 @@ let tourVisible = false;
 let tourPlaying = opensAtHero || !reducedMotion.matches;
 let tourFinished = false;
 let voiceEnabled = false;
+let voiceNeedsGesture = false;
 let loadedChapter;
 let tourTimer;
 let avatarVisible = false;
@@ -221,6 +222,7 @@ function stopSpeechAnimation() {
 
 function setVoice(enabled) {
   voiceEnabled = enabled;
+  voiceNeedsGesture = false;
   for (const button of voiceToggles) {
     button.setAttribute("aria-pressed", String(enabled));
     button.textContent = enabled ? "Turn voice off" : "Turn voice on";
@@ -240,13 +242,14 @@ function startNarration() {
   }).catch(error => {
     if (error.name === "AbortError" || !voiceEnabled || loadedChapter !== chapter) return;
     setVoice(false);
+    voiceNeedsGesture = error.name === "NotAllowedError";
     queuedStop = null;
     if (tourIndex === tourPanels.length - 1) {
       tourPlaying = false;
       tourFinished = true;
     }
-    tourError.textContent = error.name === "NotAllowedError"
-      ? "Your browser requires a tap before playing sound."
+    tourError.textContent = voiceNeedsGesture
+      ? "Tap anywhere to hear the avatar."
       : "Sound couldn’t start. Select Turn voice on to try again.";
     tourError.hidden = false;
     syncTourControls();
@@ -256,10 +259,11 @@ function startNarration() {
 function scheduleTour() {
   clearTimeout(tourTimer);
   const visible = following || (voiceEnabled ? heroVisible : tourVisible);
-  if (!tourPlaying || walking || !visible || document.hidden) {
+  if (!tourPlaying || !visible || document.hidden) {
     narration.pause();
     return;
   }
+  if (walking) return;
   if (voiceEnabled) {
     startNarration();
   } else {
@@ -289,6 +293,8 @@ function clearWalk() {
 
 function stopFollowing() {
   following = false;
+  if (voiceNeedsGesture) tourError.hidden = true;
+  voiceNeedsGesture = false;
   document.body.classList.remove("is-following");
   tourPlaying = false;
   queuedStop = null;
@@ -440,23 +446,33 @@ stopFollowingButton.addEventListener("click", () => {
   stopFollowing();
   (header.querySelector("[aria-current]") || followButton).focus({ preventScroll: true });
 });
-for (const button of voiceToggles) button.addEventListener("click", () => {
-  setVoice(!voiceEnabled);
-  saveMutePreference(!voiceEnabled);
+
+function enableNarration() {
+  setVoice(true);
   tourError.hidden = true;
-  if (voiceEnabled) {
-    heroVisible = true;
-    tourPlaying = true;
-    tourFinished = false;
-    if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
-  } else {
-    queuedStop = null;
-    narration.pause();
-    stopSpeechAnimation();
-    if (tourIndex === tourPanels.length - 1) {
-      tourPlaying = false;
-      tourFinished = true;
-    }
+  heroVisible = true;
+  tourPlaying = true;
+  tourFinished = false;
+  if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
+  // A click during a walk still has to call play while the browser grants user activation.
+  if (walking) startNarration();
+  syncTourControls();
+}
+
+for (const button of voiceToggles) button.addEventListener("click", () => {
+  saveMutePreference(voiceEnabled);
+  if (!voiceEnabled) {
+    enableNarration();
+    return;
+  }
+  setVoice(false);
+  tourError.hidden = true;
+  queuedStop = null;
+  narration.pause();
+  stopSpeechAnimation();
+  if (tourIndex === tourPanels.length - 1) {
+    tourPlaying = false;
+    tourFinished = true;
   }
   syncTourControls();
 });
@@ -494,8 +510,10 @@ window.addEventListener("resize", () => {
   placeGuide(point.x, point.y);
 }, { passive: true });
 document.addEventListener("click", event => {
-  if (!event.target.closest("a[href^='#']")) return;
-  if (following) stopFollowing();
+  if (event.target.closest("a[href^='#']") && following) stopFollowing();
+  if (event.isTrusted && voiceNeedsGesture && (tourPlaying || tourFinished) && !visitorMutedVoice()) {
+    enableNarration();
+  }
 });
 document.addEventListener("keydown", event => {
   if (following && event.key === "Escape") {
