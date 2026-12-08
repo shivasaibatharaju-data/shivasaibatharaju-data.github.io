@@ -117,9 +117,18 @@ const tourCount = tour.querySelector(".tour-count");
 const previousTour = tour.querySelector('[data-tour="previous"]');
 const nextTour = tour.querySelector('[data-tour="next"]');
 const toggleTour = tour.querySelector('[data-tour="toggle"]');
-const voiceToggle = hero.querySelector(".voice-toggle");
-const narration = tour.querySelector("#tour-audio");
+const voiceToggles = [...document.querySelectorAll(".voice-toggle")];
+const followButton = hero.querySelector(".follow-avatar");
+const guide = document.querySelector(".guided-tour");
+const stopFollowingButton = guide.querySelector(".stop-following");
+const avatarRig = portrait.closest(".avatar-rig");
+const avatarHome = avatarRig.parentElement;
+const speakerDock = guide.querySelector(".guide-speaker");
+const captionDock = guide.querySelector(".guide-caption");
+const tourHome = tour.parentElement;
+const narration = document.querySelector("#tour-audio");
 const tourError = hero.querySelector(".tour-error");
+const noticeHome = tourError.parentElement;
 const tourStatus = document.querySelector("#tour-status");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const narrationPath = "assets/narration/";
@@ -127,6 +136,10 @@ const mutePreference = "portfolio-tour-muted";
 const opensAtHero = ["", "#top", "#home", "#main"].includes(location.hash) && window.scrollY < 64;
 let heroVisible = opensAtHero;
 let openingAutoplay = opensAtHero && !visitorMutedVoice();
+let followAfterIntro = openingAutoplay;
+let following = false;
+let walking = false;
+let walkTimer;
 let cueSheet = {};
 let tourIndex = 0;
 let tourVisible = false;
@@ -140,7 +153,7 @@ let speaking = false;
 let avatarFrame = 0;
 let lastPaint = 0;
 
-fetch(narrationPath + "cues.json?v=2")
+fetch(narrationPath + "cues.json?v=3")
   .then(response => response.ok ? response.json() : {})
   .then(cues => { cueSheet = cues; })
   .catch(() => { /* Narration and captions remain available on a cue request failure. */ });
@@ -203,15 +216,17 @@ function stopSpeechAnimation() {
 
 function setVoice(enabled) {
   voiceEnabled = enabled;
-  voiceToggle.setAttribute("aria-pressed", String(enabled));
-  voiceToggle.textContent = enabled ? "Turn voice off" : "Turn voice on";
+  for (const button of voiceToggles) {
+    button.setAttribute("aria-pressed", String(enabled));
+    button.textContent = enabled ? "Turn voice off" : "Turn voice on";
+  }
 }
 
 function startNarration() {
   const chapter = tourPanels[tourIndex].dataset.narration;
   if (loadedChapter !== chapter) {
     loadedChapter = chapter;
-    narration.src = narrationPath + chapter + ".mp3?v=2";
+    narration.src = narrationPath + chapter + ".mp3?v=3";
   }
   if (!narration.paused) return;
   if (narration.ended) narration.currentTime = 0;
@@ -222,6 +237,7 @@ function startNarration() {
   }).catch(error => {
     if (error.name === "AbortError" || !voiceEnabled || loadedChapter !== chapter) return;
     setVoice(false);
+    followAfterIntro = false;
     if (tourIndex === tourPanels.length - 1) {
       tourPlaying = false;
       tourFinished = true;
@@ -238,8 +254,8 @@ function startNarration() {
 
 function scheduleTour() {
   clearTimeout(tourTimer);
-  const visible = voiceEnabled ? heroVisible : tourVisible;
-  if (!tourPlaying || !visible || document.hidden) {
+  const visible = following || (voiceEnabled ? heroVisible : tourVisible);
+  if (!tourPlaying || walking || !visible || document.hidden) {
     narration.pause();
     return;
   }
@@ -249,6 +265,53 @@ function scheduleTour() {
     narration.pause();
     tourTimer = setTimeout(() => showTourPanel(tourIndex + 1), 10500);
   }
+}
+
+// Move the existing caption card and talking portrait together. The audio stays mounted.
+function startFollowing() {
+  following = true;
+  followAfterIntro = false;
+  document.body.classList.add("is-following");
+  guide.hidden = false;
+  guide.insertBefore(tourError, captionDock);
+  captionDock.append(tour);
+  followButton.textContent = "Stop following";
+}
+
+function stopFollowing() {
+  followAfterIntro = false;
+  following = false;
+  document.body.classList.remove("is-following");
+  walking = false;
+  tourPlaying = false;
+  clearTimeout(walkTimer);
+  guide.classList.remove("is-walking");
+  avatarHome.append(avatarRig);
+  tourHome.append(tour);
+  noticeHome.append(tourError);
+  guide.hidden = true;
+  followButton.textContent = "Follow my avatar";
+  syncTourControls();
+}
+
+function walkToStop() {
+  clearTimeout(walkTimer);
+  walking = false;
+  guide.classList.remove("is-walking");
+  const destination = document.querySelector(tourPanels[tourIndex].dataset.stop);
+  const atIntroduction = destination === hero && window.scrollY < 64;
+  (destination === hero ? avatarHome : speakerDock).append(avatarRig);
+  if (atIntroduction) return;
+  destination.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+  if (reducedMotion.matches) return;
+  walking = true;
+  void guide.offsetWidth;
+  guide.classList.add("is-walking");
+  walkTimer = setTimeout(() => {
+    walking = false;
+    guide.classList.remove("is-walking");
+    scheduleTour();
+  }, 1150);
 }
 
 function syncTourControls() {
@@ -269,11 +332,13 @@ function showTourPanel(index, announce = false) {
   if (announce) {
     tourStatus.textContent = `Stop ${index + 1} of ${tourPanels.length}. ${tourPanels[index].querySelector("h3").textContent}.`;
   }
+  if (following) walkToStop();
   syncTourControls();
 }
 
 function stepTour(offset) {
-  tourPlaying = voiceEnabled;
+  followAfterIntro = false;
+  tourPlaying = voiceEnabled || following;
   showTourPanel(tourIndex + offset, true);
 }
 
@@ -284,7 +349,23 @@ toggleTour.addEventListener("click", () => {
   if (tourPlaying && tourFinished) showTourPanel(0, true);
   else syncTourControls();
 });
-voiceToggle.addEventListener("click", () => {
+followButton.addEventListener("click", () => {
+  if (following) {
+    stopFollowing();
+    return;
+  }
+  startFollowing();
+  if (!visitorMutedVoice()) setVoice(true);
+  tourPlaying = true;
+  if (loadedChapter === tourPanels[0].dataset.narration) narration.currentTime = 0;
+  showTourPanel(0, true);
+  stopFollowingButton.focus({ preventScroll: true });
+});
+stopFollowingButton.addEventListener("click", () => {
+  stopFollowing();
+  (header.querySelector("[aria-current]") || followButton).focus({ preventScroll: true });
+});
+for (const button of voiceToggles) button.addEventListener("click", () => {
   openingAutoplay = false;
   setVoice(!voiceEnabled);
   saveMutePreference(!voiceEnabled);
@@ -293,8 +374,10 @@ voiceToggle.addEventListener("click", () => {
     heroVisible = true;
     tourPlaying = true;
     tourFinished = false;
+    followAfterIntro = !following && tourIndex === 0;
     if (loadedChapter === tourPanels[tourIndex].dataset.narration) narration.currentTime = 0;
   } else {
+    followAfterIntro = false;
     narration.pause();
     stopSpeechAnimation();
     if (tourIndex === tourPanels.length - 1) {
@@ -316,11 +399,32 @@ narration.addEventListener("ended", () => {
   stopSpeechAnimation();
   if (!voiceEnabled || !tourPlaying) return;
   if (tourIndex + 1 < tourPanels.length) {
+    if (tourIndex === 0 && followAfterIntro) startFollowing();
     showTourPanel(tourIndex + 1);
   } else {
     tourPlaying = false;
     tourFinished = true;
     syncTourControls();
+  }
+});
+
+// Let visitors take over the page without the next chapter jumping away.
+function stopForManualScroll(event) {
+  if (guide.contains(event.target)) return;
+  followAfterIntro = false;
+  if (following) stopFollowing();
+}
+window.addEventListener("wheel", stopForManualScroll, { passive: true });
+window.addEventListener("touchmove", stopForManualScroll, { passive: true });
+document.addEventListener("click", event => {
+  if (!event.target.closest("a[href^='#']")) return;
+  followAfterIntro = false;
+  if (following) stopFollowing();
+});
+document.addEventListener("keydown", event => {
+  if (following && event.key === "Escape") {
+    stopFollowing();
+    (header.querySelector("[aria-current]") || followButton).focus({ preventScroll: true });
   }
 });
 
@@ -355,10 +459,11 @@ const avatarObserver = new IntersectionObserver(([entry]) => {
   avatarVisible = entry.isIntersecting;
   scheduleAvatar();
 });
-avatarObserver.observe(portrait.closest(".avatar-stage"));
+avatarObserver.observe(avatarRig);
 tourCount.hidden = false;
 tourControls.hidden = false;
-voiceToggle.hidden = false;
+voiceToggles[0].hidden = false;
+followButton.hidden = false;
 if (openingAutoplay) {
   setVoice(true);
   tourPlaying = true;

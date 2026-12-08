@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/portfolio.css?v=11">
+  <link rel="stylesheet" href="assets/portfolio.css?v=12">
   <script src="assets/avatar-motion.js?v=1" defer></script>
-  <script src="assets/portfolio.js?v=8" defer></script>
+  <script src="assets/portfolio.js?v=9" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -41,12 +41,12 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="wrap intro">
         <div class="intro-copy">
-          <p class="greeting">Hi, I’m</p>
-          <h1 id="hero-title">Shiva Sai <span>Batharaju.</span></h1>
-          <p class="intro-role">Data Engineer · Cloud &amp; DevOps</p>
-          <p class="intro-text">I build cloud data pipelines and automate how they’re deployed, monitored, and recovered when something breaks.</p>
+          <h1 id="hero-title">Shiva Sai <span>Batharaju</span></h1>
+          <p class="intro-role">Data Engineer at Express Scripts</p>
+          <p class="intro-text">I build cloud data pipelines for healthcare analytics and automate deployment, monitoring, and recovery.</p>
           <div class="actions">
-            <button class="button primary voice-toggle" type="button" aria-label="Avatar voice" aria-pressed="false" hidden>Turn voice on</button>
+            <button class="button primary follow-avatar" type="button" hidden>Follow my avatar</button>
+            <button class="button secondary voice-toggle" type="button" aria-label="Avatar voice" aria-pressed="false" hidden>Turn voice on</button>
             <a class="button secondary" href="#projects">See my projects</a>
           </div>
           <p class="tour-error" role="status" hidden></p>
@@ -59,17 +59,49 @@
               <canvas class="avatar-motion" width="768" height="768" aria-hidden="true"></canvas>
             </div>
           </div>
+          <div class="tour-home">
           <section class="avatar-tour" aria-labelledby="tour-title">
             <div class="tour-top">
               <h2 id="tour-title">Shiva’s portfolio tour</h2>
-              <span class="tour-count" aria-hidden="true" hidden>1 / 5</span>
+              <span class="tour-count" aria-hidden="true" hidden>1 / 8</span>
             </div>
             <div class="tour-controls" role="group" aria-label="Portfolio tour controls" hidden>
               <button type="button" data-tour="previous">Previous</button>
               <button type="button" data-tour="toggle">Play tour</button>
               <button type="button" data-tour="next">Next</button>
             </div>
-            <div class="tour-panel" data-narration="health-vault">
+            <div class="tour-panel" data-narration="intro" data-stop="#home">
+              <div class="tour-visual"><svg class="icon tour-mail" aria-hidden="true"><use href="assets/lucide.svg#contact-round"></use></svg></div>
+              <div class="tour-copy">
+                <h3>Introduction</h3>
+                <p>“I’m Shiva Sai Batharaju, a data engineer at Express Scripts. I build cloud data pipelines for healthcare analytics and automate deployment, monitoring, and recovery.”</p>
+              </div>
+            </div>
+            <div class="tour-panel" data-narration="about" data-stop="#about" hidden>
+              <div class="tour-visual"><svg class="icon tour-mail" aria-hidden="true"><use href="assets/lucide.svg#contact-round"></use></svg></div>
+              <div class="tour-copy">
+                <h3>About me</h3>
+                <p>“I got my start moving data between systems and checking that every record made it through. I bring that same care to the pipelines I build today.”</p>
+                <a href="#about">Read my backstory</a>
+              </div>
+            </div>
+            <div class="tour-panel" data-narration="production" data-stop="#express-scripts" hidden>
+              <div class="tour-visual"><span class="tour-value">78% <small>to</small> 98%</span><span class="tour-visual-label">On-time delivery</span></div>
+              <div class="tour-copy">
+                <h3>Experience</h3>
+                <p>“At Express Scripts, I added retries and failure alerts to Airflow jobs. On-time data delivery rose from 78 to 98 percent.”</p>
+                <a href="#express-scripts">View my experience</a>
+              </div>
+            </div>
+            <div class="tour-panel" data-narration="skills" data-stop="#tools" hidden>
+              <div class="tour-visual tour-tools" role="img" aria-label="Google Cloud, Kubernetes, and Spark"><span aria-hidden="true">GC</span><span aria-hidden="true">K8</span><span aria-hidden="true">Sp</span></div>
+              <div class="tour-copy">
+                <h3>Skills</h3>
+                <p>“I use Airflow and Spark to move and process data, and Cloud Build and Kubernetes to deploy and run services.”</p>
+                <a href="#tools">Explore the skills grid</a>
+              </div>
+            </div>
+            <div class="tour-panel" data-narration="health-vault" data-stop="#health-vault" hidden>
               <div class="tour-visual tour-image"><img src="assets/ai-health-vault.png" width="1440" height="1000" alt="AI Health Vault dashboard with summaries, records, and a timeline"></div>
               <div class="tour-copy">
                 <h3>AI Health Vault</h3>
@@ -77,7 +109,7 @@
                 <a href="#health-vault">View AI Health Vault</a>
               </div>
             </div>
-            <div class="tour-panel" data-narration="mindspace" hidden>
+            <div class="tour-panel" data-narration="mindspace" data-stop="#mindspace" hidden>
               <div class="tour-visual"><span class="tour-flow">Firebase</span><span class="tour-flow">ClickHouse</span><span class="tour-flow">Monitoring</span></div>
               <div class="tour-copy">
                 <h3>MindSpace</h3>
@@ -85,33 +117,25 @@
                 <a href="#mindspace">View MindSpace</a>
               </div>
             </div>
-            <div class="tour-panel" data-narration="production" hidden>
-              <div class="tour-visual"><span class="tour-value">78% <small>to</small> 98%</span><span class="tour-visual-label">On-time delivery</span></div>
+            <div class="tour-panel" data-narration="moments" data-stop="#moments" hidden>
+              <div class="tour-visual"><svg class="icon tour-mail" aria-hidden="true"><use href="assets/lucide.svg#graduation-cap"></use></svg></div>
               <div class="tour-copy">
-                <h3>Production pipelines</h3>
-                <p>“At Express Scripts, I added retries and failure alerts to Airflow jobs that load BigQuery.”</p>
-                <a href="#express-scripts">View my experience</a>
+                <h3>Career milestones</h3>
+                <p>“I earned a master’s in Information Systems at Indiana Tech and Microsoft’s Azure Data Engineer Associate certification.”</p>
+                <a href="#moments">View career milestones</a>
               </div>
             </div>
-            <div class="tour-panel" data-narration="skills" hidden>
-              <div class="tour-visual tour-tools" role="img" aria-label="Google Cloud, Kubernetes, and Spark"><span aria-hidden="true">GC</span><span aria-hidden="true">K8</span><span aria-hidden="true">Sp</span></div>
-              <div class="tour-copy">
-                <h3>Tools and milestones</h3>
-                <p>“I use cloud tools to move data, run services, and catch failures. I earned Microsoft’s Azure Data Engineer Associate certification.”</p>
-                <a href="#tools">Explore the skills grid</a><br><a href="#moments">View career milestones</a>
-              </div>
-            </div>
-            <div class="tour-panel" data-narration="about" hidden>
+            <div class="tour-panel" data-narration="contact" data-stop="#contact" hidden>
               <div class="tour-visual"><svg class="icon tour-mail" aria-hidden="true"><use href="assets/lucide.svg#mail"></use></svg></div>
               <div class="tour-copy">
-                <h3>Get to know me</h3>
-                <p>“I got my start moving data between systems and checking that every record made it through.”</p>
-                <a href="#about">Read my backstory</a><br><a href="#contact">Get in touch</a>
+                <h3>Contact</h3>
+                <p>“If you’d like to talk about data engineering, you can reach me by email or LinkedIn. You’ll find my code on GitHub. Thanks for joining me.”</p>
+                <a href="#contact">Get in touch</a>
               </div>
             </div>
             <span class="sr-only" role="status" id="tour-status"></span>
-            <audio id="tour-audio" preload="none"></audio>
           </section>
+          </div>
         </div>
       </div>
     </section>
@@ -340,6 +364,19 @@
       </div>
     </section>
   </main>
+
+  <aside class="guided-tour" aria-label="Walking portfolio tour" hidden>
+    <div class="guide-figure">
+      <div class="guide-walker" aria-hidden="true"></div>
+      <div class="guide-speaker"></div>
+    </div>
+    <div class="guide-actions">
+      <button class="button secondary voice-toggle" type="button" aria-label="Avatar voice" aria-pressed="false">Turn voice on</button>
+      <button class="button secondary stop-following" type="button">Stop following</button>
+    </div>
+    <div class="guide-caption"></div>
+  </aside>
+  <audio id="tour-audio" preload="none"></audio>
 
   <footer class="wrap footer"><span>Shiva Sai Batharaju</span><a href="#top">Back to top</a></footer>
 
