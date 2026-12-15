@@ -45,6 +45,14 @@ const pointingMouth = document.querySelector(".guide-mouth");
 const pointingContext = pointingMouth.getContext("2d");
 const pointingPatch = { left: 390, top: 105, width: 63, height: 42, center: 33, radius: 19, baseline: 12.4, slope: -.12, scale: .59 };
 const avatar = new AvatarMotion(portrait.closest(".avatar-rig"), portrait, mouthLayer);
+const stage = portrait.closest(".avatar-stage");
+if (stage.dataset.photo) {
+  const photo = new Image();
+  photo.alt = "Shiva Sai Batharaju";
+  photo.className = "headshot";
+  photo.onload = () => stage.append(photo);
+  photo.src = stage.dataset.photo;
+}
 
 // Opening in portrait pixels and relative width for each SAPI mouth cue.
 const mouthPoses = [
@@ -160,7 +168,7 @@ let speaking = false;
 let avatarFrame = 0;
 let lastPaint = 0;
 
-fetch(narrationPath + "cues.json?v=3")
+fetch(narrationPath + "cues.json?v=4")
   .then(response => response.ok ? response.json() : {})
   .then(cues => { cueSheet = cues; })
   .catch(() => { /* Narration and captions remain available on a cue request failure. */ });
@@ -215,6 +223,7 @@ function scheduleAvatar() {
 }
 
 function stopSpeechAnimation() {
+  stage.classList.remove("is-speaking");
   speaking = false;
   resetMouth();
   scheduleAvatar();
@@ -233,7 +242,7 @@ function startNarration() {
   const chapter = tourPanels[tourIndex].dataset.narration;
   if (loadedChapter !== chapter) {
     loadedChapter = chapter;
-    narration.src = narrationPath + chapter + ".mp3?v=3";
+    narration.src = narrationPath + chapter + ".mp3?v=4";
   }
   if (!narration.paused) return;
   if (narration.ended) narration.currentTime = 0;
@@ -279,6 +288,7 @@ function startFollowing() {
   guide.hidden = false;
   guide.insertBefore(tourError, captionDock);
   captionDock.append(tour);
+  tourHome.append(guide);
   followButton.textContent = "Stop following";
 }
 
@@ -299,6 +309,8 @@ function stopFollowing() {
   tourPlaying = false;
   queuedStop = null;
   clearWalk();
+  tourHome.style.minHeight = "";
+  document.body.append(guide);
   tourHome.append(tour);
   noticeHome.append(tourError);
   guide.hidden = true;
@@ -335,7 +347,16 @@ function walkToStop() {
   clearWalk();
   const panel = tourPanels[tourIndex];
   const destination = document.querySelector(panel.dataset.stop);
-  if (destination === hero && window.scrollY < 64) return;
+  if (destination === hero && window.scrollY < 64) {
+    tourHome.style.minHeight = "";
+    tourHome.append(guide);
+    return;
+  }
+  // Reserve the caption space when the guide leaves the hero.
+  if (guide.parentElement === tourHome) {
+    tourHome.style.minHeight = guide.offsetHeight + "px";
+    document.body.append(guide);
+  }
   const heading = (panel.dataset.point && document.querySelector(panel.dataset.point))
     || destination.querySelector("h1, h2, h3");
   const from = window.scrollY;
@@ -345,7 +366,10 @@ function walkToStop() {
   const arrive = () => {
     walking = false;
     guide.classList.remove("is-walking");
-    if (destination !== hero) {
+    if (destination === hero) {
+      tourHome.style.minHeight = "";
+      tourHome.append(guide);
+    } else {
       placeGuide(goal.x, goal.y);
       activeHeading = heading;
       activeHeading.classList.add("guide-highlight");
@@ -486,6 +510,7 @@ for (const button of voiceToggles) button.addEventListener("click", () => {
 });
 
 narration.addEventListener("playing", () => {
+  stage.classList.add("is-speaking");
   resetMouth();
   speaking = true;
   scheduleAvatar();
@@ -518,7 +543,10 @@ window.addEventListener("resize", () => {
   placeGuide(point.x, point.y);
 }, { passive: true });
 document.addEventListener("click", event => {
-  if (event.target.closest("a[href^='#']") && following) stopFollowing();
+  if (event.target.closest("a")) {
+    if (following) stopFollowing();
+    return;
+  }
   if (event.isTrusted && voiceNeedsGesture && (tourPlaying || tourFinished) && !visitorMutedVoice()) {
     enableNarration();
   }
